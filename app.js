@@ -245,20 +245,47 @@ async function sha256Hex(text) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
-function renderLock() {
-  document.querySelector('#app').innerHTML = '<div class="wrap"><nav><span class="brand">BT LAB<span>BACKTEST RESEARCH</span></span></nav><form class="lock-card" id="lock-form" autocomplete="off"><h1>🔒 Locked · 잠김</h1><p>힌트 · 2027년 화이팅<br><small>Hint · Here\u2019s to 2027</small></p><input id="lock-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="암호 / Password" aria-label="Password"><div class="lock-error" id="lock-error" role="alert"></div><button type="submit">열기 · Open</button></form></div>';
-  const form = document.querySelector('#lock-form');
-  form.onsubmit = async (event) => {
+function openUnlock() {
+  if (document.querySelector('#unlock-overlay')) return;
+  const cs = getComputedStyle(document.body);
+  let bg = cs.backgroundColor;
+  if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(document.documentElement).backgroundColor;
+  if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = '#fff';
+  const overlay = document.createElement('div');
+  overlay.id = 'unlock-overlay';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px';
+  overlay.innerHTML = '<form class="lock-card" id="lock-form" autocomplete="off" style="margin:0;width:100%;background:' + bg + ';color:' + cs.color + '"><h1>🔒 구체적 수치 · Details</h1><p>힌트 · 2027년 화이팅<br><small>Hint · Here\u2019s to 2027</small></p><input id="lock-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="암호 / Password" aria-label="Password"><div class="lock-error" id="lock-error" role="alert"></div><button type="submit">열기 · Open</button><button type="button" id="lock-cancel" style="background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)">닫기 · Close</button></form>';
+  document.body.appendChild(overlay);
+  overlay.onclick = (event) => { if (event.target === overlay) overlay.remove(); };
+  overlay.querySelector('#lock-cancel').onclick = () => overlay.remove();
+  overlay.querySelector('#lock-form').onsubmit = async (event) => {
     event.preventDefault();
-    const value = document.querySelector('#lock-input').value.trim().normalize('NFC');
+    const value = overlay.querySelector('#lock-input').value.trim().normalize('NFC');
     if ((await sha256Hex(value)) === GATE_HASH) {
       try { sessionStorage.setItem('btlab_ok', GATE_HASH); } catch (e) {}
+      overlay.remove();
       render();
     } else {
-      document.querySelector('#lock-error').textContent = '암호가 맞지 않아요 · Incorrect password';
+      overlay.querySelector('#lock-error').textContent = '암호가 맞지 않아요 · Incorrect password';
     }
   };
-  document.querySelector('#lock-input').focus();
+  overlay.querySelector('#lock-input').focus();
+}
+function applyDetailLock() {
+  const selector = '.research-metrics,.research-table-wrap,.research-evidence,details[data-section="rules"],[data-section="findings"] > ul,.rules,.table-wrap,.file-layout';
+  document.querySelectorAll(selector).forEach((el) => {
+    if (!el.isConnected) return;
+    const box = document.createElement('div');
+    box.className = 'locked-block';
+    box.innerHTML = '<span>🔒 구체적 수치는 암호 입력 후 볼 수 있어요 · Details need a password</span><button type="button">암호 입력 · Unlock</button>';
+    box.querySelector('button').onclick = openUnlock;
+    el.replaceWith(box);
+  });
+}
+if (typeof document !== 'undefined') {
+  const lockStyle = document.createElement('style');
+  lockStyle.textContent = '.locked-block{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;margin:12px 0;border:1px dashed rgba(128,128,128,.6);border-radius:12px;font-size:14px}.locked-block button{font:inherit;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}';
+  document.head.appendChild(lockStyle);
 }
 
 export function escapeHtml(value) {
@@ -347,7 +374,11 @@ function renderResearchPage(report) {
 }
 
 function render() {
-  if (typeof document !== 'undefined' && !isUnlocked()) { renderLock(); return; }
+  renderBase();
+  if (typeof document !== 'undefined' && !isUnlocked()) applyDetailLock();
+}
+
+function renderBase() {
   const t = copy[lang];
   const researchReport = researchReports.find((item) => item.id === selectedReport);
   if (researchReport) { renderResearchPage(researchReport); return; }
