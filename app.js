@@ -246,7 +246,7 @@ async function sha256Hex(text) {
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 function renderLock() {
-  document.querySelector('#app').innerHTML = '<div class="wrap"><nav><span class="brand">BT LAB<span>BACKTEST RESEARCH</span></span></nav><form class="lock-card" id="lock-form" autocomplete="off"><h1>🔒 Locked · 잠김</h1><p>힌트 · 2027년 가장 중요한 것<br><small>Hint · The most important thing in 2027</small></p><input id="lock-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="암호 / Password" aria-label="Password"><div class="lock-error" id="lock-error" role="alert"></div><button type="submit">열기 · Open</button></form></div>';
+  document.querySelector('#app').innerHTML = '<div class="wrap"><nav><span class="brand">BT LAB<span>BACKTEST RESEARCH</span></span></nav><form class="lock-card" id="lock-form" autocomplete="off"><h1>🔒 Locked · 잠김</h1><p>힌트 · 2027년 화이팅<br><small>Hint · Here\u2019s to 2027</small></p><input id="lock-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="암호 / Password" aria-label="Password"><div class="lock-error" id="lock-error" role="alert"></div><button type="submit">열기 · Open</button></form></div>';
   const form = document.querySelector('#lock-form');
   form.onsubmit = async (event) => {
     event.preventDefault();
