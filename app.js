@@ -230,6 +230,37 @@ let lang = 'ko';
 let selectedReport = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('report')) || 'cat3-tag-performance';
 let selectedId = 1;
 
+const GATE_HASH = '1ad5f1ed1dfcf49c84057a9030697d8deebb9b8f4d26dcdc330bc277f201d2cf';
+const singleMode = typeof location !== 'undefined' && new URLSearchParams(location.search).get('src') === 'cc' && !!new URLSearchParams(location.search).get('report');
+if (typeof document !== 'undefined') {
+  if (singleMode) document.documentElement.classList.add('bt-single');
+  const gateStyle = document.createElement('style');
+  gateStyle.textContent = '.bt-single .report-control{display:none!important}.lock-card{max-width:420px;margin:12vh auto 0;padding:28px 24px;border:1px solid rgba(128,128,128,.4);border-radius:14px;display:grid;gap:14px}.lock-card h1{margin:0;font-size:22px}.lock-card p{margin:0;line-height:1.5}.lock-card small{opacity:.7}.lock-card input{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit}.lock-card button{font:inherit;padding:12px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}.lock-error{color:#e5484d;min-height:1.2em;font-size:14px}';
+  document.head.appendChild(gateStyle);
+}
+function isUnlocked() {
+  try { return singleMode || sessionStorage.getItem('btlab_ok') === GATE_HASH; } catch (e) { return singleMode; }
+}
+async function sha256Hex(text) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+function renderLock() {
+  document.querySelector('#app').innerHTML = '<div class="wrap"><nav><span class="brand">BT LAB<span>BACKTEST RESEARCH</span></span></nav><form class="lock-card" id="lock-form" autocomplete="off"><h1>🔒 Locked · 잠김</h1><p>힌트 · 2027년 가장 중요한 것<br><small>Hint · The most important thing in 2027</small></p><input id="lock-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="암호 / Password" aria-label="Password"><div class="lock-error" id="lock-error" role="alert"></div><button type="submit">열기 · Open</button></form></div>';
+  const form = document.querySelector('#lock-form');
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const value = document.querySelector('#lock-input').value.trim().normalize('NFC');
+    if ((await sha256Hex(value)) === GATE_HASH) {
+      try { sessionStorage.setItem('btlab_ok', GATE_HASH); } catch (e) {}
+      render();
+    } else {
+      document.querySelector('#lock-error').textContent = '암호가 맞지 않아요 · Incorrect password';
+    }
+  };
+  document.querySelector('#lock-input').focus();
+}
+
 export function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -280,6 +311,7 @@ function reportOptions() {
 }
 
 function selectReport(id, focus = true) {
+  if (singleMode && id !== selectedReport) return;
   selectedReport = id;
   const legacy = reports.find((item) => item.id === id);
   if (legacy) selectedId = legacy.configs[0].id;
@@ -315,6 +347,7 @@ function renderResearchPage(report) {
 }
 
 function render() {
+  if (typeof document !== 'undefined' && !isUnlocked()) { renderLock(); return; }
   const t = copy[lang];
   const researchReport = researchReports.find((item) => item.id === selectedReport);
   if (researchReport) { renderResearchPage(researchReport); return; }
