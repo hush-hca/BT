@@ -271,20 +271,57 @@ function openUnlock() {
   };
   overlay.querySelector('#lock-input').focus();
 }
+function maskNumbers(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((node) => {
+    const text = node.nodeValue;
+    if (!/\d/.test(text)) return;
+    if (node.parentElement && node.parentElement.closest('.spoiler,.config-select,select,option,script,style')) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    text.replace(/\d{4}-\d{2}-\d{2}|\d+(?:[.,]\d+)*/g, (match, index) => {
+      if (match.includes('-')) return match;
+      frag.append(text.slice(last, index));
+      const spoiler = document.createElement('span');
+      spoiler.className = 'spoiler';
+      spoiler.textContent = match.replace(/\d/g, () => String(Math.floor(Math.random() * 10)));
+      spoiler.setAttribute('role', 'button');
+      spoiler.setAttribute('aria-label', 'Hidden number. Enter password to reveal.');
+      spoiler.onclick = openUnlock;
+      frag.append(spoiler);
+      last = index + match.length;
+      return match;
+    });
+    frag.append(text.slice(last));
+    node.replaceWith(frag);
+  });
+}
 function applyDetailLock() {
-  const selector = '.research-metrics,.research-table-wrap,.research-evidence,details[data-section="rules"],[data-section="findings"] > ul,.rules,.table-wrap,.file-layout';
-  document.querySelectorAll(selector).forEach((el) => {
+  document.querySelectorAll('.research-evidence,.file-layout').forEach((el) => {
     if (!el.isConnected) return;
     const box = document.createElement('div');
     box.className = 'locked-block';
-    box.innerHTML = '<span>🔒 구체적 수치는 암호 입력 후 볼 수 있어요 · Details need a password</span><button type="button">암호 입력 · Unlock</button>';
+    box.innerHTML = '<span>🔒 원본 파일은 암호 입력 후 볼 수 있어요 · Source files need a password</span><button type="button">암호 입력 · Unlock</button>';
     box.querySelector('button').onclick = openUnlock;
     el.replaceWith(box);
   });
+  document.querySelectorAll('details[data-section="rules"],[data-section="process"],[data-section="objective"],[data-section="hypothesis"],.rules,.config-detail-row').forEach((el) => {
+    if (el.isConnected) maskNumbers(el);
+  });
+  const anchor = document.querySelector('.research-header .sub, .sub');
+  if (anchor && !document.querySelector('.mask-note')) {
+    const note = document.createElement('p');
+    note.className = 'mask-note';
+    note.innerHTML = '<span>🔒 전략을 알 수 있는 수치는 가려져 있어요. 눌러서 암호를 입력하면 보여요 · Strategy numbers are hidden.</span> <button type="button">암호 입력 · Unlock</button>';
+    note.querySelector('button').onclick = openUnlock;
+    anchor.insertAdjacentElement('afterend', note);
+  }
 }
 if (typeof document !== 'undefined') {
   const lockStyle = document.createElement('style');
-  lockStyle.textContent = '.locked-block{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;margin:12px 0;border:1px dashed rgba(128,128,128,.6);border-radius:12px;font-size:14px}.locked-block button{font:inherit;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}';
+  lockStyle.textContent = '.locked-block{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;margin:12px 0;border:1px dashed rgba(128,128,128,.6);border-radius:12px;font-size:14px}.locked-block button,.mask-note button{font:inherit;padding:6px 10px;border-radius:8px;border:0;cursor:pointer;font-weight:600}.mask-note{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;opacity:.85;margin:10px 0}.spoiler{filter:blur(5px);cursor:pointer;user-select:none;-webkit-user-select:none;background:rgba(128,128,128,.28);border-radius:4px;padding:0 3px;display:inline-block;line-height:1.1}';
   document.head.appendChild(lockStyle);
 }
 
