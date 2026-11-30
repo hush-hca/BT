@@ -420,6 +420,7 @@ function renderBase() {
   const researchReport = researchReports.find((item) => item.id === selectedReport);
   if (researchReport) { renderResearchPage(researchReport); return; }
   const report = reports.find((item) => item.id === selectedReport) ?? reports.find((item) => item.id === 'cat3-tag-performance') ?? reports[0];
+  if (!report.configs.some((item) => item.id === selectedId)) selectedId = report.configs[0].id;
   const activeConfig = report.configs.find((item) => item.id === selectedId);
   const isSingleAsset = Boolean(report.symbol);
   const isMultiAsset = Boolean(report.multiAsset);
