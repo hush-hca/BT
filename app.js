@@ -230,7 +230,7 @@ let lang = 'ko';
 let selectedReport = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('report')) || 'cat3-tag-performance';
 let selectedId = 1;
 
-const GATE_HASH = '1ad5f1ed1dfcf49c84057a9030697d8deebb9b8f4d26dcdc330bc277f201d2cf';
+const GATE_HASH = '0f8eb4b72b6e0c9e88b388eb967b49e067ef1004bf07bffc22c3acb13b43580a';
 const singleMode = typeof location !== 'undefined' && new URLSearchParams(location.search).get('src') === 'cc' && !!new URLSearchParams(location.search).get('report');
 if (typeof document !== 'undefined') {
   if (singleMode) document.documentElement.classList.add('bt-single');
@@ -254,7 +254,7 @@ function openUnlock() {
   const overlay = document.createElement('div');
   overlay.id = 'unlock-overlay';
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px';
-  overlay.innerHTML = '<form class="lock-card" id="lock-form" autocomplete="off" style="margin:0;width:100%;background:' + bg + ';color:' + cs.color + '"><h1>🔒 구체적 수치 · Details</h1><p>힌트 · 2027년 화이팅<br><small>Hint · Here\u2019s to 2027</small></p><input id="lock-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="암호 / Password" aria-label="Password"><div class="lock-error" id="lock-error" role="alert"></div><button type="submit">열기 · Open</button><button type="button" id="lock-cancel" style="background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)">닫기 · Close</button></form>';
+  overlay.innerHTML = '<form class="lock-card" id="lock-form" autocomplete="off" style="margin:0;width:100%;background:' + bg + ';color:' + cs.color + '"><h1>🔒 구체적 수치 · Details</h1><p>힌트 · 나랑 가위바위보 이기면 알려줌<br><small>Hint · Beat me at rock-paper-scissors and I\u2019ll tell you</small></p><input id="lock-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="암호 / Password" aria-label="Password"><div class="lock-error" id="lock-error" role="alert"></div><button type="submit">열기 · Open</button><button type="button" id="lock-cancel" style="background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5)">닫기 · Close</button></form>';
   document.body.appendChild(overlay);
   overlay.onclick = (event) => { if (event.target === overlay) overlay.remove(); };
   overlay.querySelector('#lock-cancel').onclick = () => overlay.remove();
