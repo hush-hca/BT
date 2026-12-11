@@ -87,31 +87,109 @@ const reports = [
     en: 'The signal is an unusually negative funding rate, the periodic fee exchanged between the long and short sides of a perpetual futures market. When funding turns deeply negative, the rule goes long and exits when funding normalizes, within a fixed time cap. Results are an equal-weight portfolio average across several major coins, not a cherry-picked coin. One caveat: today\'s list of major coins was applied to older data. Backtest research only; no live execution.'
   },
   status: {
-    ko: '모델링한 비용을 반영한 과거 시뮬레이션에서는 작은 양의 엣지가 나타났지만, 2026년 구간(1~11월)만 보면 정체 또는 소폭 음수였고, 표본 밖 검증과 실주문 검증은 없습니다. 현재 수익성이 확인된 전략이 아니라 과거 데이터에서만 양수였던 후보입니다. 구체 파라미터·수치·원시 데이터는 공개하지 않습니다. 투자 권유 아님.',
-    en: 'A small positive edge appeared in historical simulation after modeled costs, but the 2026 portion (January to November) was flat to slightly negative, and no out-of-sample or live validation exists. This is a candidate that was positive only in historical data, not a proven or currently profitable strategy. Exact parameters, figures, and raw data are not published. Not investment advice.'
+    ko: '모델링한 비용을 반영한 과거 시뮬레이션에서는 작은 양의 엣지가 나타났지만, 2026년 구간(1~11월)만 보면 정체 또는 소폭 음수였고, 표본 밖 검증과 실주문 검증은 없습니다. 현재 수익성이 확인된 전략이 아니라 과거 데이터에서만 양수였던 후보입니다. 아래 수치와 그래프는 실현 손익만 반영한 시뮬레이션 결과이며, 월간 수익률은 진입 월 기준으로 묶고, 그래프와 최대 낙폭은 청산된 거래의 손익을 청산일에 기록한 값입니다. 미결제 포지션의 평가손익은 어느 쪽에도 없습니다., 83개월 동일 창(신호 없는 달은 0으로 포함), 30개 코인 고정 분모의 동일가중 평균입니다. 초기에는 상장된 코인이 10~22개뿐이라 그만큼 희석됩니다. 두 배 비용 스트레스에서도 월평균 +0.23%로 과거 평균은 양수를 유지했습니다. 진입·청산 설정값과 원시 데이터는 공개하지 않습니다. 투자 권유 아님.',
+    en: 'A small positive edge appeared in historical simulation after modeled costs, but the 2026 portion (January to November) was flat to slightly negative, and no out-of-sample or live validation exists. This is a candidate that was positive only in historical data, not a proven or currently profitable strategy. Monthly returns are grouped by entry month, while the chart and max drawdown book closed trades on the exit date; neither includes open-position mark-to-market. Figures and the chart below are simulated and realized-only (PnL booked at exit, open positions not marked to market), an equal-weight average over a fixed 30-coin denominator on an identical 83-month window (zero-signal months count as zero). Early months are diluted since only 10-22 coins were listed. The historical mean stayed positive at +0.23% per month under a double-cost stress. Entry/exit settings and raw data are not published. Not investment advice.'
   },
   performance: {
     headers: {
-      ko: ['거래 빈도', '과거 비용 반영 후', '2026년 구간(1~11월)', '표본 밖 검증', '상태'],
-      en: ['Trade frequency', 'After modeled costs (history)', '2026 portion (Jan-Nov)', 'Out-of-sample check', 'Status']
+      ko: ['월평균 / 중앙값', '승률 / PF', '최대 낙폭(실현 기준)', '거래 빈도', '2026년 1~11월', '상태'],
+      en: ['Monthly mean / median', 'Win rate / PF', 'Max drawdown (realized)', 'Trade frequency', '2026 Jan-Nov', 'Status']
     }
   },
   configs: [{
     id: 1,
-    label: { ko: '포트폴리오 단일 규칙', en: 'Single portfolio rule' },
-    metrics: ['평균 하루 1회 내외 / ~1/day on average', '작은 양의 엣지 / small positive edge', '정체 또는 소폭 음수 / flat to slightly negative', '없음 / none', '후보 · 실전 승격 아님 / candidate, not promoted'],
+    label: { ko: '포트폴리오 단일 규칙 · 3,214건', en: 'Single portfolio rule · 3,214 trades' },
+    metrics: ['+0.49% / +0.40%', '48.7% / 1.21', '-15.4%', '하루 평균 1.27건 · 거래일 51% / 1.27 per day avg, 51% of days', '-0.01%/월 / -0.01% per month', '후보 · 실전 승격 아님 / candidate, not promoted'],
     rules: [
       ['신호 / Signal', '비정상적으로 큰 마이너스 펀딩 / unusually negative funding'],
       ['청산 / Exit', '펀딩 정상화 시 또는 정해진 시간 상한 / when funding normalizes, or a fixed time cap'],
-      ['유니버스 / Universe', '주요 코인 다수, 동일 비중, 종목 선별 없음 / several major coins, equal weight, no per-coin selection'],
-      ['비용 / Friction', '모델링한 비용 반영, 두 배 비용 스트레스 별도 확인 / modeled costs applied, double-cost stress checked separately'],
-      ['공개 범위 / Disclosure', '파라미터·수치·원시 데이터 비공개 / parameters, figures, and raw data withheld']
+      ['유니버스 / Universe', '여러 주요 코인, 동일 비중, 종목 선별 없음 / several major coins, equal weight, no per-coin selection'],
+      ['비용 / Friction', '모델링한 비용 차감, 두 배 비용 스트레스 별도 확인 / modeled costs deducted, double-cost stress checked separately'],
+      ['공개 범위 / Disclosure', '설정값·원시 데이터 비공개, 성과 수치·그래프 공개 / settings and raw data withheld, performance figures and chart public']
     ]
   }],
-  charts: [],
-  captions: [],
+  charts: ['/assets/funding-extreme-reversal-15m-2026-12-11/pnl-realized.png'],
+  captions: ['실현 손익만 반영한 일별 포트폴리오 NAV(왕복 0.2% 비용 차감 후, 시작=1.0). 최대 낙폭 -15.4%는 이 시리즈 기준. / Daily portfolio NAV, realized PnL only (net of 0.2% round-trip cost, start=1.0). Max drawdown -15.4% is measured on this series.'],
   files: [
     ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/funding-extreme-reversal-15m-2026-12-11/SUMMARY.md']
+  ]
+},
+{
+  id: 'volume-spike-fade',
+  date: '2026-12-11',
+  customPerformance: true,
+  timeframe: 'Intraday',
+  marketLabel: 'USDT perpetuals · multi-coin portfolio · 2020-2026',
+  name: { ko: '거래량 급증 급락 반등 롱', en: 'Volume-Spike Fade Long' },
+  desc: {
+    ko: '거래량이 평소보다 극단적으로 크게 터지면서 가격이 급락한 직후, 단기 반등을 노려 롱으로 진입하고 정해진 짧은 시간 안에 청산하는 규칙입니다. 여러 주요 코인에 같은 규칙을 같은 비중으로 적용한 포트폴리오 평균 결과이며, 특정 코인만 골라낸 결과가 아닙니다. 다만 현재 기준의 주요 코인 목록을 과거 데이터에 적용한 시험이라는 한계가 있습니다. 백테스트 연구이며 실주문 검증은 없습니다.',
+    en: 'When volume spikes to an extreme multiple of its usual level while price drops sharply, the rule goes long for a short, fixed holding window to catch a bounce. Results are an equal-weight portfolio average across several major coins, not a cherry-picked coin. One caveat: today\'s list of major coins was applied to older data. Backtest research only; no live execution.'
+  },
+  status: {
+    ko: '낮은 모델링 비용에서는 과거 시뮬레이션이 플러스였지만, 비용을 두 배로 올린 스트레스 시나리오에서 월평균이 -0.002%로 0 아래로 내려갔습니다. 이 스트레스 조건이 실제 체결 비용과 일치하는지는 검증하지 못했지만, 그만큼 엣지가 얇다는 뜻입니다. 2026년 구간(1~11월)도 정체 수준이고, 표본 밖 검증과 실주문 검증은 없습니다. 실전 후보에서 제외한 기록용 항목입니다. 아래 수치와 그래프는 실현 손익만 반영한 시뮬레이션 결과이며, 월간 수익률은 진입 월 기준으로 묶고, 그래프와 최대 낙폭은 청산된 거래의 손익을 청산일에 기록한 값입니다. 미결제 포지션의 평가손익은 어느 쪽에도 없습니다. 30개 코인 고정 분모의 동일가중 평균입니다. 진입·청산 설정값과 원시 데이터는 공개하지 않습니다. 투자 권유 아님.',
+    en: 'The historical simulation was positive at low modeled costs, but it turned negative (-0.002% per month) in a stress scenario with doubled costs. Whether that stress matches real execution costs was not verified, but it shows how thin the edge is. The 2026 portion (January to November) was roughly flat, and no out-of-sample or live validation exists. Kept as a record after removal from candidate status. Monthly returns are grouped by entry month, while the chart and max drawdown book closed trades on the exit date; neither includes open-position mark-to-market. Figures and the chart below are simulated and realized-only, equal-weighted over a fixed 30-coin denominator. Entry/exit settings and raw data are not published. Not investment advice.'
+  },
+  performance: {
+    headers: {
+      ko: ['월평균 / 중앙값', '승률 / PF', '최대 낙폭(실현 기준)', '거래 빈도', '2026년 1~11월', '상태'],
+      en: ['Monthly mean / median', 'Win rate / PF', 'Max drawdown (realized)', 'Trade frequency', '2026 Jan-Nov', 'Status']
+    }
+  },
+  configs: [{
+    id: 1,
+    label: { ko: '포트폴리오 단일 규칙 · 9,621건', en: 'Single portfolio rule · 9,621 trades' },
+    metrics: ['+0.77% / +0.42%', '54.1% / 1.18', '-22.0%', '하루 평균 3.82건 · 거래일 61% / 3.82 per day avg, 61% of days', '+0.30%/월 / +0.30% per month', '탈락 · 기록용 / rejected, kept for the record'],
+    rules: [
+      ['신호 / Signal', '극단적 거래량 급증 동반 급락 / sharp drop with an extreme volume spike'],
+      ['청산 / Exit', '정해진 짧은 시간 상한 / a short fixed time cap'],
+      ['유니버스 / Universe', '여러 주요 코인, 동일 비중, 종목 선별 없음 / several major coins, equal weight, no per-coin selection'],
+      ['비용 / Friction', '낮은 모델링 비용에서만 양수, 두 배 비용 스트레스에서 손실 전환 / positive only at low modeled cost, negative at double'],
+      ['공개 범위 / Disclosure', '설정값·원시 데이터 비공개, 성과 수치·그래프 공개 / settings and raw data withheld, performance figures and chart public']
+    ]
+  }],
+  charts: ['/assets/volume-spike-fade-15m-2026-12-11/pnl-realized.png'],
+  captions: ['실현 손익만 반영한 일별 포트폴리오 NAV(왕복 0.2% 비용 차감 후, 시작=1.0). 최대 낙폭 -22.0%는 이 시리즈 기준. / Daily portfolio NAV, realized PnL only (net of 0.2% round-trip cost, start=1.0). Max drawdown -22.0% is measured on this series.'],
+  files: [
+    ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/volume-spike-fade-15m-2026-12-11/SUMMARY.md']
+  ]
+},
+{
+  id: 'trend-dip-pullback',
+  date: '2026-12-11',
+  customPerformance: true,
+  timeframe: 'Intraday',
+  marketLabel: 'USDT perpetuals · multi-coin portfolio · 2020-2026',
+  name: { ko: '상승 추세 눌림목 롱', en: 'Uptrend Pullback Long' },
+  desc: {
+    ko: '더 큰 흐름이 상승 추세일 때, 단기 과매도로 눌리는 순간에 롱으로 진입하고 모멘텀이 돌아오거나 정해진 시간이 지나면 청산하는 규칙입니다. 여러 주요 코인에 같은 규칙을 같은 비중으로 적용한 포트폴리오 평균 결과이며, 특정 코인만 골라낸 결과가 아닙니다. 다만 현재 기준의 주요 코인 목록을 과거 데이터에 적용한 시험이라는 한계가 있습니다. 백테스트 연구이며 실주문 검증은 없습니다.',
+    en: 'When the broader trend is up, the rule buys a short-term oversold dip and exits when momentum returns or a fixed time cap is reached. Results are an equal-weight portfolio average across several major coins, not a cherry-picked coin. One caveat: today\'s list of major coins was applied to older data. Backtest research only; no live execution.'
+  },
+  status: {
+    ko: '과거 시뮬레이션의 월평균은 플러스였지만, 월 중앙값은 마이너스였습니다. 평소에는 잃고 드문 큰 수익 몇 번이 평균을 끌어올린 꼴로, 반복 가능한 엣지로 보기 어렵습니다. 최대 낙폭도 검증한 후보 중 가장 컸고, 2026년 구간(1~11월)은 마이너스였으며, 표본 밖 검증과 실주문 검증은 없습니다. 실전 후보에서 제외한 기록용 항목입니다. 아래 수치와 그래프는 실현 손익만 반영한 시뮬레이션 결과이며, 월간 수익률은 진입 월 기준으로 묶고, 그래프와 최대 낙폭은 청산된 거래의 손익을 청산일에 기록한 값입니다. 미결제 포지션의 평가손익은 어느 쪽에도 없습니다. 30개 코인 고정 분모의 동일가중 평균입니다. 진입·청산 설정값과 원시 데이터는 공개하지 않습니다. 투자 권유 아님.',
+    en: 'The historical simulation shows a positive monthly mean but a negative monthly median: a few rare large wins pull the average up while a typical month lost. That is hard to treat as a repeatable edge. It also had the deepest drawdown among the candidates tested, the 2026 portion (January to November) was negative, and no out-of-sample or live validation exists. Kept as a record after removal from candidate status. Monthly returns are grouped by entry month, while the chart and max drawdown book closed trades on the exit date; neither includes open-position mark-to-market. Figures and the chart below are simulated and realized-only, equal-weighted over a fixed 30-coin denominator. Entry/exit settings and raw data are not published. Not investment advice.'
+  },
+  performance: {
+    headers: {
+      ko: ['월평균 / 중앙값', '승률 / PF', '최대 낙폭(실현 기준)', '거래 빈도', '2026년 1~11월', '상태'],
+      en: ['Monthly mean / median', 'Win rate / PF', 'Max drawdown (realized)', 'Trade frequency', '2026 Jan-Nov', 'Status']
+    }
+  },
+  configs: [{
+    id: 1,
+    label: { ko: '포트폴리오 단일 규칙 · 12,359건', en: 'Single portfolio rule · 12,359 trades' },
+    metrics: ['+0.38% / -0.14%', '62.7% / 1.07', '-33.5%', '하루 평균 4.93건 · 거래일 77% / 4.93 per day avg, 77% of days', '-0.77%/월 / -0.77% per month', '탈락 · 기록용 / rejected, kept for the record'],
+    rules: [
+      ['신호 / Signal', '상승 추세 속 단기 과매도 / short-term oversold inside an uptrend'],
+      ['청산 / Exit', '모멘텀 회복 시 또는 정해진 시간 상한 / when momentum returns, or a fixed time cap'],
+      ['유니버스 / Universe', '여러 주요 코인, 동일 비중, 종목 선별 없음 / several major coins, equal weight, no per-coin selection'],
+      ['분포 / Distribution', '평균은 양수, 중앙값은 음수 - 꼬리 의존 / positive mean, negative median - tail-driven'],
+      ['공개 범위 / Disclosure', '설정값·원시 데이터 비공개, 성과 수치·그래프 공개 / settings and raw data withheld, performance figures and chart public']
+    ]
+  }],
+  charts: ['/assets/trend-dip-pullback-15m-2026-12-11/pnl-realized.png'],
+  captions: ['실현 손익만 반영한 일별 포트폴리오 NAV(왕복 0.2% 비용 차감 후, 시작=1.0). 최대 낙폭 -33.5%는 이 시리즈 기준. / Daily portfolio NAV, realized PnL only (net of 0.2% round-trip cost, start=1.0). Max drawdown -33.5% is measured on this series.'],
+  files: [
+    ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/trend-dip-pullback-15m-2026-12-11/SUMMARY.md']
   ]
 },
   {"id":"top3-donchian-12h","date":"2026-12-08","customPerformance":true,"timeframe":"12h","marketLabel":"Bybit USDT perpetuals · 11 coins · 2020-11 to 2026-12","name":{"ko":"Top 3 · 12시간 돈치안 + 상대강도 + BTC 게이트 재현","en":"Top 3 · 12h Donchian + Relative Strength + BTC Gate, Re-run"},"desc":{"ko":"같은 신호를 사이즈·레버리지·청산만 달리한 공격형·중간형·보수형 3가지로 Bybit 데이터에 다시 돌렸습니다. 원문 명세의 성과를 재현하지 못했고, 결과는 록 손절선 적용 시점 가정에 크게 좌우됩니다. 파라미터는 원문이 같은 기간에서 고른 값입니다.","en":"Re-runs one signal on Bybit data in three designs (aggressive, medium, conservative) that differ only in size, leverage and exit. The original spec's numbers were not reproduced, and the result depends heavily on when the lock stop becomes active. Parameters were picked by the spec's author on the same history."},"status":{"ko":"2020-11-20~2026-12-08. ①은 x6.47 (월평균 +4.3%, 최대 낙폭 -68.7%, 승률 8%), ②는 x2.948 (-40.1%), ③은 x1.332 (-23.0%). 원문은 ① 월평균 +24.4%, 최대 낙폭 -38.4%라고 했습니다. ①의 이익 상위 5거래가 전체 이익의 98%입니다. 펀딩비·슬리피지 제외, 실전 검증 없음, 투자 권유 아님.","en":"2020-11-20 to 2026-12-08. Design 1 ends at x6.47 (mean month +4.3%, max drawdown -68.7%, win rate 8%), design 2 at x2.948 (-40.1%), design 3 at x1.332 (-23.0%). The spec claimed +24.4% mean month and -38.4% drawdown for design 1. The top 5 trades of design 1 are 98% of its profit. Funding and slippage excluded, no live validation, not investment advice."},"configs":[{"id":1,"label":{"ko":"① 공격형 · 11% 사이즈 · 3x · 피라미드","en":"① Aggressive · 11% size · 3x · pyramid"},"metrics":["564","+547% (x6.47)","1.79","+77% / -6.9%","8%","1.67","-68.7%","+4.3% / +3.2%"],"rules":[["신호 / Signal","12시간 봉 종가가 직전 60봉 종가 최고치 돌파 + 7일(14봉) 상대강도 상위 4 + BTC 게이트 UP / 12h close above the prior 60-bar high close, top-4 7-day relative strength, BTC gate up"],["BTC 게이트 / Gate","BTC 1시간 종가가 EMA2000 위 (12시간 봉 마감 시점) / BTC 1h close above EMA(2000), read at the 12h close"],["진입 / Entry","신호가 켜진 첫 봉의 다음 봉 시가, 최대 4포지션·코인당 1개 / next bar open after the first signal bar; max 4 positions, one per coin"],["손절 / Stop","-3% 스탑, 갭이면 시가 체결 / -3% stop, gap fills at the open"],["록 / Lock","+3% 터치 시 손절선을 +1%로 이동(다음 봉부터 적용), 록 청산 뒤 신호가 살아 있으면 재진입 / at a +3% touch move the stop to +1% (active from the next bar); re-enter after a lock exit if the signal is still on"],["피라미드 / Pyramid","+3% 터치 시 같은 크기 1유닛 추가(총 2유닛) / add one equal unit at +3% (2 units total)"],["최대 보유 / Max hold","14일(28봉) 후 종가 청산 / exit at the close after 14 days (28 bars)"],["비용 / Friction","편도 0.1% × 레버리지, 슬리피지·펀딩비 제외 / 0.1% per side × leverage; no slippage or funding"],["데이터 / Data","Bybit USDT 선물 1시간봉을 12시간으로 묶음, 2020-11-20~2026-12-08, 코인은 상장 시점부터 편입 / Bybit USDT perps 1h built into 12h bars; coins added as they listed"],["월 수익 / Monthly","평균 +4.3%, 중앙값 +0.0%, 최악 -19.4%, 수익 난 달 27% / mean +4.3%, median +0.0%, worst -19.4%, profitable months 27%"],["최대 낙폭 / Max DD","-68.7% (12시간 봉 시가평가), 2025-26 -25.0% / mark-to-market on 12h bars; 2025-26 -25.0%"],["샤프 / Sharpe","0.83 (일간, 365일 연환산) / daily, annualized over 365 days"],["수수료 2배 / Fees doubled","누적 x3.941, 최대 낙폭 -75.4% / final x3.941, max DD -75.4%"],["록 즉시 체결 가정 / Lock fires in the same bar","누적 x0, 최대 낙폭 -100.0% / final x0, max DD -100.0%"],["청산 구성 / Exits","손절 317 · 록 202 · 시간 45 / stop 317, lock 202, time 45"],["이익 집중 / Profit concentration","이익 상위 5거래가 전체 이익의 98% / top 5 trades = 98% of total profit"]]},{"id":2,"label":{"ko":"② 중간형 · 5% 사이즈 · 3x · 피라미드","en":"② Medium · 5% size · 3x · pyramid"},"metrics":["564","+195% (x2.948)","1.79","+77% / -6.9%","8%","1.69","-40.1%","+1.9% / +1.5%"],"rules":[["신호 / Signal","12시간 봉 종가가 직전 60봉 종가 최고치 돌파 + 7일(14봉) 상대강도 상위 4 + BTC 게이트 UP / 12h close above the prior 60-bar high close, top-4 7-day relative strength, BTC gate up"],["BTC 게이트 / Gate","BTC 1시간 종가가 EMA2000 위 (12시간 봉 마감 시점) / BTC 1h close above EMA(2000), read at the 12h close"],["진입 / Entry","신호가 켜진 첫 봉의 다음 봉 시가, 최대 4포지션·코인당 1개 / next bar open after the first signal bar; max 4 positions, one per coin"],["손절 / Stop","-3% 스탑, 갭이면 시가 체결 / -3% stop, gap fills at the open"],["록 / Lock","+3% 터치 시 손절선을 +1%로 이동(다음 봉부터 적용), 록 청산 뒤 신호가 살아 있으면 재진입 / at a +3% touch move the stop to +1% (active from the next bar); re-enter after a lock exit if the signal is still on"],["피라미드 / Pyramid","+3% 터치 시 같은 크기 1유닛 추가(총 2유닛) / add one equal unit at +3% (2 units total)"],["최대 보유 / Max hold","14일(28봉) 후 종가 청산 / exit at the close after 14 days (28 bars)"],["비용 / Friction","편도 0.1% × 레버리지, 슬리피지·펀딩비 제외 / 0.1% per side × leverage; no slippage or funding"],["데이터 / Data","Bybit USDT 선물 1시간봉을 12시간으로 묶음, 2020-11-20~2026-12-08, 코인은 상장 시점부터 편입 / Bybit USDT perps 1h built into 12h bars; coins added as they listed"],["월 수익 / Monthly","평균 +1.9%, 중앙값 +0.0%, 최악 -9.5%, 수익 난 달 27% / mean +1.9%, median +0.0%, worst -9.5%, profitable months 27%"],["최대 낙폭 / Max DD","-40.1% (12시간 봉 시가평가), 2025-26 -12.4% / mark-to-market on 12h bars; 2025-26 -12.4%"],["샤프 / Sharpe","0.79 (일간, 365일 연환산) / daily, annualized over 365 days"],["수수료 2배 / Fees doubled","누적 x2.333, 최대 낙폭 -46.4% / final x2.333, max DD -46.4%"],["록 즉시 체결 가정 / Lock fires in the same bar","누적 x0.026, 최대 낙폭 -97.4% / final x0.026, max DD -97.4%"],["청산 구성 / Exits","손절 317 · 록 202 · 시간 45 / stop 317, lock 202, time 45"],["이익 집중 / Profit concentration","이익 상위 5거래가 전체 이익의 82% / top 5 trades = 82% of total profit"]]},{"id":3,"label":{"ko":"③ 보수형 · 5% 사이즈 · 2x · 피라미드 없음","en":"③ Conservative · 5% size · 2x · no pyramid"},"metrics":["564","+33% (x1.332)","1.79","+12% / -6.2%","40%","1.32","-23.0%","+0.4% / +0.5%"],"rules":[["신호 / Signal","12시간 봉 종가가 직전 60봉 종가 최고치 돌파 + 7일(14봉) 상대강도 상위 4 + BTC 게이트 UP / 12h close above the prior 60-bar high close, top-4 7-day relative strength, BTC gate up"],["BTC 게이트 / Gate","BTC 1시간 종가가 EMA2000 위 (12시간 봉 마감 시점) / BTC 1h close above EMA(2000), read at the 12h close"],["진입 / Entry","신호가 켜진 첫 봉의 다음 봉 시가, 최대 4포지션·코인당 1개 / next bar open after the first signal bar; max 4 positions, one per coin"],["손절 / Stop","-3% 스탑, 갭이면 시가 체결 / -3% stop, gap fills at the open"],["록 / Lock","+3% 터치 시 손절선을 +1%로 이동(다음 봉부터 적용), 록 청산 뒤 신호가 살아 있으면 재진입 / at a +3% touch move the stop to +1% (active from the next bar); re-enter after a lock exit if the signal is still on"],["피라미드 / Pyramid","없음 / none"],["최대 보유 / Max hold","14일(28봉) 후 종가 청산 / exit at the close after 14 days (28 bars)"],["비용 / Friction","편도 0.1% × 레버리지, 슬리피지·펀딩비 제외 / 0.1% per side × leverage; no slippage or funding"],["데이터 / Data","Bybit USDT 선물 1시간봉을 12시간으로 묶음, 2020-11-20~2026-12-08, 코인은 상장 시점부터 편입 / Bybit USDT perps 1h built into 12h bars; coins added as they listed"],["월 수익 / Monthly","평균 +0.4%, 중앙값 +0.0%, 최악 -4.1%, 수익 난 달 30% / mean +0.4%, median +0.0%, worst -4.1%, profitable months 30%"],["최대 낙폭 / Max DD","-23.0% (12시간 봉 시가평가), 2025-26 -5.4% / mark-to-market on 12h bars; 2025-26 -5.4%"],["샤프 / Sharpe","0.51 (일간, 365일 연환산) / daily, annualized over 365 days"],["수수료 2배 / Fees doubled","누적 x1.192, 최대 낙폭 -26.9% / final x1.192, max DD -26.9%"],["록 즉시 체결 가정 / Lock fires in the same bar","누적 x0.218, 최대 낙폭 -78.3% / final x0.218, max DD -78.3%"],["청산 구성 / Exits","손절 317 · 록 202 · 시간 45 / stop 317, lock 202, time 45"],["이익 집중 / Profit concentration","이익 상위 5거래가 전체 이익의 120% / top 5 trades = 120% of total profit"]]}],"performance":{"headers":{"ko":["거래","누적 수익(전체 기간)","주당 거래","평균 이익 / 평균 손실(증거금 대비)","승률","PF","최대 낙폭","월평균 전체 / 2025-26"],"en":["Trades","Cumulative (full period)","Trades / week","Mean win / mean loss (on margin)","Win rate","PF","Max DD","Mean month: all / 2025-26"]}},"charts":["/charts/top3-equity.svg","/charts/top3-drawdown.svg","/charts/top3-yearly.svg","/charts/top3-sensitivity.svg"],"captions":["Equity of $1,000 by design (log scale)","Drawdown from peak by design","Return by calendar year","Final value of $1 under three assumptions: base, doubled fees, lock stop inside the same bar"],"files":[["요약·규칙·민감도 (한/영)","Summary, rules and sensitivity (KO/EN)","/assets/top3-donchian-12h-2026-12-08/SUMMARY.md"],["거래 목록 (3개 전략, 1692건)","Trade list (3 designs, 1692)","/assets/top3-donchian-12h-2026-12-08/trades.csv"],["월별 수익률","Monthly returns","/assets/top3-donchian-12h-2026-12-08/monthly-returns.csv"]]},

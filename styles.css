@@ -28,3 +28,4 @@
 
 @media(max-width:720px){.wrap{padding:20px 15px 60px}nav,.nav-controls{align-items:stretch;flex-direction:column}.report-control,.report-control select{width:100%}.report-control select{min-height:44px;min-width:0}.metrics{grid-template-columns:repeat(2,1fr)}.rules,.config-grid,.charts,.file-layout{grid-template-columns:1fr}.file-list{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}table{font-size:11px;min-width:580px}.research-narrative{grid-template-columns:1fr}.research-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.research-report section,.research-lineage{padding:16px}.research-table-wrap{padding:0}.research-table{min-width:600px}.lineage-nodes{margin-inline:-2px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.charts:has(>figure:only-child){grid-template-columns:1fr}
