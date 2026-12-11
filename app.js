@@ -714,6 +714,91 @@ const reports = [
     ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/amihud-illiquidity-reversal-long-15m-2026-12-11/SUMMARY.md']
   ]
 },
+{
+  id: "mean-distance-dip-long",
+  date: '2026-12-11',
+  customPerformance: true,
+  timeframe: 'Intraday',
+  marketLabel: 'USDT perpetuals · multi-coin portfolio · 2020-2026',
+  name: { ko: "평균 이탈 급락 반등 롱", en: "Mean-Distance Dip Reversal Long" },
+  desc: {
+    ko: "코인 가격이 자기 단기 평균 가격보다 비정상적으로 멀리 아래로 벗어났을 때 롱으로 진입해 정해진 시간 안에 청산하는 규칙입니다. 종가끼리 비교하는 일반적인 하락률 대신, 현재 가격과 평균 가격의 거리를 재는 방식입니다. 여러 주요 코인에 같은 규칙을 같은 비중으로 적용한 포트폴리오 평균입니다. 백테스트 연구이며 실주문 검증은 없습니다.",
+    en: "The rule goes long when a coin's price sits abnormally far below its own short-term average price, exiting within a fixed time cap. Instead of a close-to-close return, it measures the distance between price and its average. Results are an equal-weight portfolio average across several major coins. Backtest research only; no live execution."
+  },
+  status: {
+    ko: "오늘까지 공개한 후보 중 과거 평균 수익이 가장 큽니다(월평균 +3.01%, 중앙값 +1.78%). 두 배 비용에서도 +2.46%/+1.48%로 양수이고, 두 배 비용에서도 2026년 비교 구간이 양수(+0.56%)로 남은 유일한 후보입니다. 인접 설정 아홉 칸 모두 양수(평균 +1.3~3.2%)입니다. 중요한 한계: 앞서 공개한 개별 급락 반등 롱과 월간 수익률 상관이 0.90으로 매우 높아, 독립적인 새 엣지가 아니라 같은 딥 반등 계열의 다른 구성입니다. 이 계열 포함 누적 약 780개 설정을 시험한 끝에 얻은 결과라는 다중검정 한계가 큽니다. 무작위 진입 기준선(자체 계산 -1.36%)보다는 우위입니다. 표본 밖 검증과 실주문 검증은 없습니다. 성과 수치는 외부 재계산(GPT 코드 해석기)으로 거래 단위까지 대조되어 일치했습니다. 무작위 진입 기준선(null) 대비 우위는 자체 계산 값으로, 외부 검산이 아직 끝나지 않았습니다. 아래 수치와 그래프는 실현 손익만 반영한 시뮬레이션 결과이며, 월간 수익률은 진입 월 기준으로 묶고, 그래프와 최대 낙폭은 청산된 거래의 손익을 청산일에 기록한 값입니다. 미결제 포지션의 평가손익은 어느 쪽에도 없습니다. 83개월 동일 창(신호 없는 달은 0으로 포함), 30개 코인 고정 분모의 동일가중 평균이며, 초기에는 상장 코인이 적어 그만큼 희석됩니다. 2026년 구간(1~11월)은 검증 과정에서 반복적으로 들여다본 비교 구간이며 표본 밖 검증이 아닙니다. 지금까지 수백 개 설정을 시험했고 그중 양수만 골라낸 결과라는 다중검정 한계가 있습니다. 진입·청산 설정값과 원시 데이터는 공개하지 않습니다. 백테스트 연구이며 실주문 검증은 없고, 투자 권유가 아닙니다.",
+    en: "Among all candidates published to date, this one shows the largest historical average return (+3.01% per month mean, +1.78% median). It stays positive under doubled costs (+2.46% mean, +1.48% median), and it is the only candidate whose 2026 comparison window remains positive (+0.56%) even at double cost. All nine neighboring settings are positive (+1.3% to +3.2% mean). An important caveat: its monthly returns correlate 0.90 with the coin-level dip rule already published, so it is not an independent new edge but a different construction within the same dip-reversal family. It is also the product of roughly 780 configurations tested cumulatively, a substantial multiple-testing burden. It beats the random-entry baseline (self-computed -1.36%). No out-of-sample or live validation exists. Performance figures were reconciled trade-by-trade with an external recalculation (GPT code interpreter). The edge over the random-entry baseline (null) is self-computed and not yet externally verified. Figures and the chart below are simulated and realized-only (PnL booked at exit, open positions not marked to market); monthly returns are grouped by entry month while the chart and max drawdown book closed trades on the exit date. Equal-weight average over a fixed 30-coin denominator on an identical 83-month window (zero-signal months count as zero); early months are diluted since fewer coins were listed. The 2026 portion (January to November) is a comparison window inspected repeatedly during validation, not out-of-sample. Hundreds of configurations have been tested and only the positive ones are shown, a multiple-testing limitation. Entry/exit settings and raw data are not published. Backtest research only, no live execution; not investment advice."
+  },
+  performance: {
+    headers: {
+      ko: ["월평균 / 중앙값", "승률 / PF", "최대 낙폭(실현 기준)", "거래 빈도", "2026년 1~11월", "상태"],
+      en: ["Monthly mean / median", "Win rate / PF", "Max drawdown (realized)", "Trade frequency", "2026 Jan-Nov", "Status"]
+    }
+  },
+  configs: [{
+    id: 1,
+    label: { ko: "포트폴리오 단일 규칙 · 6,849건", en: "Single portfolio rule · 6,849 trades" },
+    metrics: ["+3.01% / +1.78%", "59.0% / 1.46", "-22.1%", "하루 평균 2.71건 · 거래일 46% / 2.71 per day avg, 46% of days", "+0.93%/월 / +0.93% per month", "후보 · 실전 승격 아님 / candidate, not promoted"],
+    rules: [
+      ["신호 / Signal", "자기 평균 가격 대비 비정상적 하방 이탈 / price abnormally far below its own average"],
+      ["청산 / Exit", "정해진 시간 상한 / a fixed time cap"],
+      ["견고성 / Robustness", "인접 설정 전부 양수(플래토), 단일 설정 우연 아님 / all neighboring settings positive (plateau)"],
+      ["독립성 / Independence", "개별 급락 반등 롱과 월간 상관이 매우 높음, 같은 계열의 다른 구성 / very high monthly correlation with the coin-level dip rule - same family, different construction"],
+      ["비용 스트레스 / Cost stress", "두 배 비용에서도 전체·최근 구간 모두 양수 유지(수치는 위 본문) / positive overall and in the recent window even at double cost (figures above)"],
+      ["유니버스 / Universe", "여러 주요 코인, 동일 비중, 종목 선별 없음 / several major coins, equal weight, no per-coin selection"],
+      ["비용 / Friction", "모델링한 비용 차감, 두 배 비용 스트레스 별도 확인 / modeled costs deducted, double-cost stress checked separately"],
+      ["검증 / Verification", "성과 수치 외부 재계산 일치, null 수치는 자체 계산 / figures externally reconciled, null self-computed"],
+      ["공개 범위 / Disclosure", "설정값·원시 데이터 비공개, 성과 수치·그래프 공개 / settings and raw data withheld, performance figures and chart public"]
+    ]
+  }],
+  charts: ['/assets/mean-distance-dip-long-15m-2026-12-11/pnl-realized.png'],
+  captions: ["실현 손익만 반영한 일별 포트폴리오 NAV(왕복 0.2% 비용 차감 후, 시작=1.0). 최대 낙폭 -22.1%은 이 시리즈 기준. / Daily portfolio NAV, realized PnL only (net of 0.2% round-trip cost, start=1.0). Max drawdown -22.1% is measured on this series."],
+  files: [
+    ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/mean-distance-dip-long-15m-2026-12-11/SUMMARY.md']
+  ]
+},
+{
+  id: "three-day-dip-long",
+  date: '2026-12-11',
+  customPerformance: true,
+  timeframe: 'Intraday',
+  marketLabel: 'USDT perpetuals · multi-coin portfolio · 2020-2026',
+  name: { ko: "3일 누적 급락 반등 롱", en: "Three-Day Cumulative Dip Reversal Long" },
+  desc: {
+    ko: "코인 가격이 사흘 동안 누적으로 크게 떨어졌을 때 롱으로 진입해 정해진 시간 안에 청산하는 규칙입니다. 하루 하락과 주간 하락 사이의 중간 길이 시험입니다. 여러 주요 코인에 같은 규칙을 같은 비중으로 적용한 포트폴리오 평균 결과이며, 특정 코인만 골라낸 결과가 아닙니다. 백테스트 연구이며 실주문 검증은 없습니다.",
+    en: "The rule goes long when a coin falls sharply on a three-day cumulative basis, exiting within a fixed time cap. It tests a horizon between the one-day and weekly dips already examined. Backtest research only; no live execution."
+  },
+  status: {
+    ko: "과거 평균은 양수였지만(월평균 +1.27%, 중앙값 +1.09%), 오늘 공개하는 후보 중 최대 낙폭이 가장 깊습니다(-37.5%). 2026년 비교 구간은 +0.14%로 낮고, 두 배 비용에서는 그 구간이 -0.33%로 음수입니다. 시장 동반 급락 계열과 월간 상관이 0.64~0.71로 높아 독립 엣지가 아니며, 수익성 지표도 앞선 후보들에 열위입니다. 수익이 양수인 검증 통과 전략은 모두 공개한다는 기준에 따라 기록합니다. 무작위 진입 기준선(자체 계산 -1.61%)보다는 우위입니다. 표본 밖 검증과 실주문 검증은 없습니다. 성과 수치는 외부 재계산(GPT 코드 해석기)으로 거래 단위까지 대조되어 일치했습니다. 무작위 진입 기준선(null) 대비 우위는 자체 계산 값으로, 외부 검산이 아직 끝나지 않았습니다. 아래 수치와 그래프는 실현 손익만 반영한 시뮬레이션 결과이며, 월간 수익률은 진입 월 기준으로 묶고, 그래프와 최대 낙폭은 청산된 거래의 손익을 청산일에 기록한 값입니다. 미결제 포지션의 평가손익은 어느 쪽에도 없습니다. 83개월 동일 창(신호 없는 달은 0으로 포함), 30개 코인 고정 분모의 동일가중 평균이며, 초기에는 상장 코인이 적어 그만큼 희석됩니다. 2026년 구간(1~11월)은 검증 과정에서 반복적으로 들여다본 비교 구간이며 표본 밖 검증이 아닙니다. 지금까지 수백 개 설정을 시험했고 그중 양수만 골라낸 결과라는 다중검정 한계가 있습니다. 진입·청산 설정값과 원시 데이터는 공개하지 않습니다. 백테스트 연구이며 실주문 검증은 없고, 투자 권유가 아닙니다.",
+    en: "The historical average was positive (+1.27% per month mean, +1.09% median), but it has the deepest maximum drawdown among today's candidates at -37.5%. The 2026 comparison window is low at +0.14%, and under doubled costs that window turns negative at -0.33%. Its monthly correlation with the market-panic dip family is high (0.64-0.71), so it is not an independent edge, and its profitability metrics rank below the earlier candidates. Published because the standing rule is to publish every verified positive strategy. It beats the random-entry baseline (self-computed -1.61%). No out-of-sample or live validation exists. Performance figures were reconciled trade-by-trade with an external recalculation (GPT code interpreter). The edge over the random-entry baseline (null) is self-computed and not yet externally verified. Figures and the chart below are simulated and realized-only (PnL booked at exit, open positions not marked to market); monthly returns are grouped by entry month while the chart and max drawdown book closed trades on the exit date. Equal-weight average over a fixed 30-coin denominator on an identical 83-month window (zero-signal months count as zero); early months are diluted since fewer coins were listed. The 2026 portion (January to November) is a comparison window inspected repeatedly during validation, not out-of-sample. Hundreds of configurations have been tested and only the positive ones are shown, a multiple-testing limitation. Entry/exit settings and raw data are not published. Backtest research only, no live execution; not investment advice."
+  },
+  performance: {
+    headers: {
+      ko: ["월평균 / 중앙값", "승률 / PF", "최대 낙폭(실현 기준)", "거래 빈도", "2026년 1~11월", "상태"],
+      en: ["Monthly mean / median", "Win rate / PF", "Max drawdown (realized)", "Trade frequency", "2026 Jan-Nov", "Status"]
+    }
+  },
+  configs: [{
+    id: 1,
+    label: { ko: "포트폴리오 단일 규칙 · 7,202건", en: "Single portfolio rule · 7,202 trades" },
+    metrics: ["+1.27% / +1.09%", "54.5% / 1.18", "-37.5%", "하루 평균 2.85건 · 거래일 49% / 2.85 per day avg, 49% of days", "+0.14%/월 / +0.14% per month", "후보 · 기존 후보 대비 열위 / candidate, inferior to earlier ones"],
+    rules: [
+      ["신호 / Signal", "사흘 누적 큰 하락 / a large three-day cumulative drop"],
+      ["청산 / Exit", "정해진 시간 상한 / a fixed time cap"],
+      ["낙폭 / Drawdown", "오늘 공개 후보 중 가장 깊은 최대 낙폭(실현 기준) / deepest max drawdown among today's candidates (realized basis)"],
+      ["독립성 / Independence", "패닉 딥 계열과 월간 상관 높음, 수익성 열위 / high monthly correlation with the panic-dip family, inferior profitability"],
+      ["유니버스 / Universe", "여러 주요 코인, 동일 비중, 종목 선별 없음 / several major coins, equal weight, no per-coin selection"],
+      ["비용 / Friction", "모델링한 비용 차감, 두 배 비용 스트레스 별도 확인 / modeled costs deducted, double-cost stress checked separately"],
+      ["검증 / Verification", "성과 수치 외부 재계산 일치, null 수치는 자체 계산 / figures externally reconciled, null self-computed"],
+      ["공개 범위 / Disclosure", "설정값·원시 데이터 비공개, 성과 수치·그래프 공개 / settings and raw data withheld, performance figures and chart public"]
+    ]
+  }],
+  charts: ['/assets/three-day-dip-long-15m-2026-12-11/pnl-realized.png'],
+  captions: ["실현 손익만 반영한 일별 포트폴리오 NAV(왕복 0.2% 비용 차감 후, 시작=1.0). 최대 낙폭 -37.5%은 이 시리즈 기준. / Daily portfolio NAV, realized PnL only (net of 0.2% round-trip cost, start=1.0). Max drawdown -37.5% is measured on this series."],
+  files: [
+    ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/three-day-dip-long-15m-2026-12-11/SUMMARY.md']
+  ]
+},
 ];
 
 const copy = {
