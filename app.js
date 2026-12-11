@@ -243,8 +243,8 @@ const reports = [
     },
     configs: cat3Quality,
     performance: { headers: ['Trades', 'Net return', 'Max DD', 'Mean trade', 'PF'] },
-    charts: [],
-    captions: [],
+    charts: ['/assets/catching-cat3-quality-2026-10-31/pnl-realized.png'],
+    captions: ['선택된 정책의 청산 원장 483건을 UTC 청산일 기준으로 합산한 실현손익(+21,770.19 USDT)입니다. 미청산 평가손익은 제외하므로 표의 시간별 평가손익 기준 최대 낙폭과는 다른 시리즈입니다. / Realized PnL from 483 selected-policy trades, grouped by UTC exit date (+21,770.19 USDT). Excludes unrealized PnL and is not the hourly marked equity series used for max drawdown.'],
     files: [
       ['양의 결과 요약', 'Positive-result summary', '/assets/catching-cat3-quality-2026-10-31/SUMMARY.md'],
       ['전략 및 실행 가정', 'Strategy and execution assumptions', '/assets/catching-cat3-quality-2026-10-31/EXECUTION.md'],
