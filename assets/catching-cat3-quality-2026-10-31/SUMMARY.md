@@ -30,3 +30,14 @@ This package intentionally contains only the chronologically selected, positive-
 This is positive historical, chronological outer-test performance—not a guarantee of future returns. Fees/slippage are modeled, but funding, actual order-book impact, fill latency, leverage, and intrahour marked drawdown are not fully modeled. The source history had been researched previously, so it is not a pristine prospective holdout.
 
 The included `trades-selected.csv` is the executed-trade ledger for the selected walk-forward policy. The included runner and tests support reproduction; market-data archives are intentionally not included.
+
+## 연복리 수익률 / CAGR
+
+실행 원장의 시작 자본과 종료 잔액 기준입니다. 각 정책은 별도 계좌이며 합산하지 않습니다.
+Based on each executed ledger’s initial capital and terminal equity. Policies are separate; no combined CAGR.
+
+| 모형 / Model | 경과 기간(UTC) / Elapsed window | CAGR |
+|---|---|---:|
+| 워크포워드 / Walk-forward | 2023-07-01 → 2026-10-13 | +6.18% |
+
+계산: (종료 잔액 ÷ 시작 잔액)^(365.2425 ÷ 경과일) − 1. 종료값은 마지막 봉의 평가 또는 출금 없는 모형의 종료 잔액입니다. 실제 수익률이 아닙니다.

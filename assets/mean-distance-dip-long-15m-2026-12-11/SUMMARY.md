@@ -21,3 +21,11 @@
 성과 집계 기준: 월간 수익률은 진입 월 기준으로 묶은 값이고, 그래프와 최대 낙폭은 청산된 거래의 손익을 청산일에 기록한 실현 손익 기준입니다. 둘 다 아직 청산되지 않은 포지션의 평가손익은 반영하지 않습니다. 무작위 진입 기준선(null) 수치는 자체 계산으로 외부 검산이 끝나지 않았습니다.
 
 투자 권유가 아닙니다.
+
+## 연복리 수익률 / CAGR
+
+**계좌 CAGR / Account CAGR: N/A.**
+이 보고서의 곡선은 거래별 손익을 집계한 실현 손익 모형입니다. 공용 자본을 시간별로 평가한 계좌 NAV가 없어 계좌 CAGR은 산출하지 않았습니다.
+The curve aggregates realized trade PnL. Account CAGR is not available without a shared-capital marked account NAV.
+
+동일 신호를 사용한 별도 3슬롯 검증의 CAGR은 [공용 자본·펀딩비 비교](/btlab/?report=directional-shared-capital-funding-stress)에서 확인할 수 있습니다.

@@ -23,3 +23,19 @@ We withdrew the original blend figures after two components swapped trade count 
 3슬롯에서 한 거래당 자본의 3분의 1을 쓰는 모형은 비용 두 배에서 최대 낙폭 약 99.6%를 기록했고 최종 NAV가 시작값의 약 0.019배였습니다. 강제 청산을 모형화한 결과가 아니라, 집중 배분과 비용에 자본이 거의 소진된 모형 결과입니다.
 
 표는 고정된 세 가지 자본 배분 모형을 기본 왕복 0.20% 및 두 배 비용으로 비교합니다. 기간은 2020년 1월~2026년 11월 UTC, 83개월입니다. 월말 평가 NAV 변화율을 월별 수익률로 집계했습니다. 차트는 일말 평가 NAV, 표의 최대 낙폭은 15분 평가 NAV 기준입니다. 예정 청산 시점에 봉이 없으면 다음 가격이 관측된 봉의 종가까지 청산을 미뤘습니다. 현재가가 없는 동안 마지막 관측 가격을 평가에 사용했습니다. GPT 검산은 6개 시나리오의 원장·NAV 산술과 슬롯 한도를 대조했지만, 누락된 가격 기록이나 오래된 가격으로 표시된 평가 시점은 검증하지 못했습니다. 시가·종가에 실제 주문이 체결된 기록은 아니며, 펀딩비·호가 단위 체결·상장 편향과 새 표본은 검증하지 않았습니다. 2026년은 반복 확인한 비교구간입니다. **실전 승격 안 함.**
+
+## 연복리 수익률 / CAGR
+
+아래는 공용 자본 평가 모형입니다. 기존 청산일 합산 곡선의 계좌 CAGR은 N/A입니다.
+Values use the separate marked shared-capital model. Account CAGR is N/A for the original exit-day aggregate.
+
+| 모형 / Model | 경과 기간(UTC) / Elapsed window | CAGR |
+|---|---|---:|
+| 30슬롯, 소액 분산 · 기본 비용 / 30 slots, small allocations · base costs | 2020-01-01 → 2026-12-01 | +32.77% |
+| 30슬롯, 소액 분산 · 비용 2배 / 30 slots, small allocations · double costs | 2020-01-01 → 2026-12-01 | +12.87% |
+| 3슬롯, 소액 분산 · 기본 비용 / 3 slots, small allocations · base costs | 2020-01-01 → 2026-12-01 | +3.92% |
+| 3슬롯, 소액 분산 · 비용 2배 / 3 slots, small allocations · double costs | 2020-01-01 → 2026-12-01 | -2.42% |
+| 3슬롯, 집중 배분 · 기본 비용 / 3 slots, concentrated allocations · base costs | 2020-01-01 → 2026-12-01 | +5.49% |
+| 3슬롯, 집중 배분 · 비용 2배 / 3 slots, concentrated allocations · double costs | 2020-01-01 → 2026-12-01 | -43.62% |
+
+계산: (종료 잔액 ÷ 시작 잔액)^(365.2425 ÷ 경과일) − 1. 종료값은 마지막 봉의 평가 또는 출금 없는 모형의 종료 잔액입니다. 실제 수익률이 아닙니다.

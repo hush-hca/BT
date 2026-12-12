@@ -9,3 +9,9 @@ We withdrew the original figures because the engine swapped trade count and take
 실현 손익만 반영한 일별 NAV. 비용 반영, 시작 1. 미청산 포지션 제외. / Daily realized-only NAV, net of modeled costs, start = 1. Excludes open positions.
 
 기존 숫자는 철회된 상태입니다. 비용은 왕복 0.20%로 모델링했고 원시 데이터와 세부 설정은 공개하지 않습니다. / Previous figures remain withdrawn. Base round-trip modeled cost is 0.20%. Raw inputs and detailed settings are not published.
+
+## 연복리 수익률 / CAGR
+
+**계좌 CAGR / Account CAGR: N/A.**
+정정 후 탈락한 후보입니다. 철회 수치를 사용하지 않았으며 정정 자료에도 평가 계좌 NAV는 없습니다.
+Rejected after correction. Withdrawn results are not reused; the corrected study does not have marked account NAV.

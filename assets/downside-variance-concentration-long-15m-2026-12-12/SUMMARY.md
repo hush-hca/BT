@@ -9,3 +9,11 @@
 월별 집계는 진입월, NAV 곡선은 UTC 청산일의 실현 손익 기준입니다. 2020년 1월~2026년 11월 83개월에서 거래가 없는 달도 수익률을 0으로 놓고 집계합니다. 펀딩·미청산 평가손익·실제 시장 충격은 별도 검증하지 않았습니다. ChatGPT는 익명 원장의 집계 및 산술을 별도로 대조했습니다. 원시 입력·진입 신호 생성이나 실제 체결을 인증한 것은 아닙니다. 세부 설정과 원시 데이터는 공개하지 않습니다. 투자 권유가 아닙니다.
 
 대조 원장 산술 검산에서 분석 기간의 마지막 시점에 보유 시간이 0인 거래 4건이 발견됐습니다. 마지막 봉에서의 신규 진입을 금지하고 대조군만 재계산했으며 공개 수치의 반올림 자릿수를 기준으로 결과는 동일합니다. 후보 원장은 변경되지 않았습니다. / Arithmetic review found four zero-hold control trades at the sample boundary. Local rerun excluded last-bar entries with no change to displayed figures or the candidate ledger.
+
+## 연복리 수익률 / CAGR
+
+**계좌 CAGR / Account CAGR: N/A.**
+이 보고서의 곡선은 거래별 손익을 집계한 실현 손익 모형입니다. 공용 자본을 시간별로 평가한 계좌 NAV가 없어 계좌 CAGR은 산출하지 않았습니다.
+The curve aggregates realized trade PnL. Account CAGR is not available without a shared-capital marked account NAV.
+
+동일 신호를 사용한 별도 3슬롯 검증의 CAGR은 [공용 자본·펀딩비 비교](/btlab/?report=directional-shared-capital-funding-stress)에서 확인할 수 있습니다.

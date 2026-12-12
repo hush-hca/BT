@@ -34,3 +34,25 @@ It excludes failed, negative, and merely positive-but-not-qualified tests. These
 | B-stalled-filterfirst | 679 | +19.99% | 32.15% | +0.37% | 37.85% | 1.16 | 7.70% |
 
 Each packaged trades CSV file is the complete executed-trade ledger for its named policy.
+
+## 연복리 수익률 / CAGR
+
+실행 원장의 시작 자본과 종료 잔액 기준입니다. 각 정책은 별도 계좌이며 합산하지 않습니다.
+Based on each executed ledger’s initial capital and terminal equity. Policies are separate; no combined CAGR.
+
+| 모형 / Model | 경과 기간(UTC) / Elapsed window | CAGR |
+|---|---|---:|
+| B-atr2-filterfirst / B-atr2-filterfirst | 2023-07-01 → 2026-10-13 | +5.19% |
+| B-atr2-shortlist / B-atr2-shortlist | 2023-07-01 → 2026-10-13 | +3.00% |
+| B-atr3-filterfirst / B-atr3-filterfirst | 2023-07-01 → 2026-10-13 | +9.59% |
+| B-atr3-shortlist / B-atr3-shortlist | 2023-07-01 → 2026-10-13 | +8.25% |
+| B-fixed5-filterfirst / B-fixed5-filterfirst | 2023-07-01 → 2026-10-13 | +11.41% |
+| B-fixed5-shortlist / B-fixed5-shortlist | 2023-07-01 → 2026-10-13 | +8.91% |
+| B-hold48-filterfirst / B-hold48-filterfirst | 2023-07-01 → 2026-10-13 | +16.95% |
+| B-hold48-shortlist / B-hold48-shortlist | 2023-07-01 → 2026-10-13 | +14.31% |
+| B-stalled-filterfirst / B-stalled-filterfirst | 2023-07-01 → 2026-10-13 | +5.70% |
+| B-stalled-shortlist / B-stalled-shortlist | 2023-07-01 → 2026-10-13 | +3.08% |
+| B-structure-filterfirst / B-structure-filterfirst | 2023-07-01 → 2026-10-13 | +13.31% |
+| B-structure-shortlist / B-structure-shortlist | 2023-07-01 → 2026-10-13 | +8.66% |
+
+계산: (종료 잔액 ÷ 시작 잔액)^(365.2425 ÷ 경과일) − 1. 종료값은 마지막 봉의 평가 또는 출금 없는 모형의 종료 잔액입니다. 실제 수익률이 아닙니다.

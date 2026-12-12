@@ -17,3 +17,11 @@
 UTC 2020년 1월~2026년 11월 83개월. 당시 투자 가능 종목 목록을 재현한 것이 아닌 고정 30종목을 동일 비중으로 합산했고, 상장 전·거래가 없는 기간도 같은 분모에 유지했습니다. 월별 수익률은 진입월에 집계하고, NAV는 청산일에 기록한 실현 손익만 복리로 반영했습니다. 차트는 평가손익, 펀딩비, 호가 충격이나 실주문을 반영하지 않습니다. 설정의 사후 선택과 2026년 데이터 반복 사용을 고려하면 미사용 표본 검증은 아닙니다. 기존 Top3에 반영하지 않으며 실거래를 검증하거나 투자 권유를 한 것이 아닙니다.
 
 원시 입력과 전략 설정은 공개하지 않습니다.
+
+## 연복리 수익률 / CAGR
+
+**계좌 CAGR / Account CAGR: N/A.**
+이 보고서의 곡선은 거래별 손익을 집계한 실현 손익 모형입니다. 공용 자본을 시간별로 평가한 계좌 NAV가 없어 계좌 CAGR은 산출하지 않았습니다.
+The curve aggregates realized trade PnL. Account CAGR is not available without a shared-capital marked account NAV.
+
+동일 신호를 사용한 별도 3슬롯 검증의 CAGR은 [공용 자본·펀딩비 비교](/btlab/?report=directional-shared-capital-funding-stress)에서 확인할 수 있습니다.

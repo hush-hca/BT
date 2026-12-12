@@ -13,3 +13,9 @@ After modeled costs and approximate funding: +0.898% mean per month, +0.201% med
 January 2020 to November 2026, 83 months. The fixed denominator is 30 sleeves, with the BTC sleeve kept in cash. Base friction is 0.20% round trip on gross leg notional. Recorded funding rates were applied to entry notional as an approximation. Mark-price funding, liquidation and operation of the shared BTC hedge were not verified. ChatGPT checked arithmetic on anonymized candidate and control ledgers only.
 
 설정값과 원시 자료는 공개하지 않습니다. 투자 권유가 아닙니다.
+
+## 연복리 수익률 / CAGR
+
+**계좌 CAGR / Account CAGR: N/A.**
+BTC 헤지 쌍의 개별 슬리브 집계로, 공용 BTC 헤지 계좌의 평가 NAV는 검증하지 않았습니다.
+Individual hedge sleeves only. No validated marked NAV for an account with a shared BTC hedge.

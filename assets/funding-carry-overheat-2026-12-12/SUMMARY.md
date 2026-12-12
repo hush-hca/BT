@@ -11,3 +11,14 @@ Cumulative realized PnL was +4.88% of fixed capital, or +4.21% at double modeled
 8종목, 2023년 7월~2026년 4월 UTC. 청산일마다 거래 비용을 차감한 손익을 기록해 고정자본 대비 누적한 값입니다. 미실현 손익·실시간 낙폭·상시 캐리 곡선은 포함하지 않습니다. / Eight assets, July 2023 to April 2026 UTC. Books net trade PnL on exit dates against fixed capital. Not marked equity, live drawdown or an always-on carry curve.
 
 성과표는 모델에 따른 거래별 손익입니다. 실제 결제나 주문 체결 결과 또는 미래 성과를 나타내는 수치가 아닙니다. 상세 설정과 원본 데이터는 공개하지 않습니다.
+
+## 연복리 수익률 / CAGR
+
+F01 고정 자본 시간봉 평가 모형의 시작·종료 잔액을 사용했습니다. 종료 시 열린 포지션은 없었습니다. 실계좌 수익률은 아닙니다.
+Uses starting and terminal capital in the hourly marked fixed-capital simulation. No terminal open positions. Not a live-account return.
+
+| 모형 / Model | 경과 기간(UTC) / Elapsed window | CAGR |
+|---|---|---:|
+| F01 · 기본 비용 / F01 · base costs | 2023-07-01 → 2026-05-01 | +1.70% |
+
+계산: (종료 잔액 ÷ 시작 잔액)^(365.2425 ÷ 경과일) − 1. 종료값은 마지막 봉의 평가 또는 출금 없는 모형의 종료 잔액입니다. 실제 수익률이 아닙니다.

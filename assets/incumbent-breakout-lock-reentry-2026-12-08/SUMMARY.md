@@ -46,3 +46,33 @@
 2배 익절로스 기본: 64회 진입, 완결 거래 62건, 종료 시 평가 포지션 2개. 승률 40.32%, PF 0.1792, 최악월 -11.68%. 같은 종목·진입월·시장 게이트에서 최초 진입 기회 수를 맞춘 25개 무작위 대조의 월평균 중앙값은 -0.9404%였고, 후보는 16개 대조를 넘었지만 손실이었습니다. 대조의 계좌 체결 수는 동일하지 않으며, 결과는 예측력의 증거가 아닙니다.
 
 월평균은 12개 월말 평가 NAV의 변화율 평균, 주당 진입은 365일 기준 평균입니다. 차트는 비교용 대표 곡선만 일말 평가로 표시하며, 표의 MDD는 1분 평가 기준입니다. GPT가 비용·레버리지·분봉 순서 조합 10개의 제공 원장과 NAV 산술을 대조했습니다. 분봉 내 실제 체결 순서, 부분익절 주문의 실제 체결, 선물 펀딩비·베이시스·강제 청산은 검증하지 않았습니다. 원시 데이터와 세부 설정은 공개하지 않습니다.
+
+## 연복리 수익률 / CAGR
+
+각 3슬롯 평가 계좌를 시작값 1에서 따로 계산했습니다. 앞부분의 동시 보유 제한 없는 거래 합산 손익은 CAGR N/A입니다.
+Each three-slot marked simulation starts at NAV 1. CAGR is N/A for the uncapped additive trade PnL.
+
+| 모형 / Model | 경과 기간(UTC) / Elapsed window | CAGR |
+|---|---|---:|
+| 기존 청산 · 원본 / 선택 / Incumbent exit · replay / selection | 2021-02-06 00:00:00 → 2026-12-07 | +37.40% |
+| 기존 청산 · 원본 / 이전 비교 / Incumbent exit · replay / earlier comparison | 2018-02-01 00:00:00 → 2020-12-01 | +48.04% |
+| 익절로스·재진입 · 원본 / 선택 / Profit lock and re-entry · replay / selection | 2021-02-06 00:00:00 → 2026-12-07 | +21.92% |
+| 익절로스·재진입 · 원본 / 이전 비교 / Profit lock and re-entry · replay / earlier comparison | 2018-02-01 00:00:00 → 2020-12-01 | +43.05% |
+| 익절로스·BTC 게이트 청산 · 원본 / 선택 / Profit lock and BTC gate exit · replay / selection | 2021-02-06 00:00:00 → 2026-12-07 | +30.33% |
+| 익절로스·BTC 게이트 청산 · 원본 / 이전 비교 / Profit lock and BTC gate exit · replay / earlier comparison | 2018-02-01 00:00:00 → 2020-12-01 | +48.08% |
+| 기존 청산 · 보수적 / 선택 / Incumbent exit · conservative / selection | 2021-02-06 00:00:00 → 2026-12-07 | +37.28% |
+| 기존 청산 · 보수적 / 이전 비교 / Incumbent exit · conservative / earlier comparison | 2018-02-01 00:00:00 → 2020-12-01 | +48.04% |
+| 익절로스·BTC 게이트 청산 · 보수적 / 선택 / Profit lock and BTC gate exit · conservative / selection | 2021-02-06 00:00:00 → 2026-12-07 | +29.58% |
+| 익절로스·BTC 게이트 청산 · 보수적 / 이전 비교 / Profit lock and BTC gate exit · conservative / earlier comparison | 2018-02-01 00:00:00 → 2020-12-01 | +42.40% |
+| 2025년 1분봉 / 2배 익절로스 · 기본 비용 / 2025 one-minute / 2x profit lock · base costs | 2025-01-01 → 2026-01-01 | -9.90% |
+| 2025년 1분봉 / 2배 익절로스 · 비용 2배 / 2025 one-minute / 2x profit lock · double costs | 2025-01-01 → 2026-01-01 | -11.72% |
+| 2025년 1분봉 / 2배 부분익절 · 기본 비용 / 2025 one-minute / 2x partial exits · base costs | 2025-01-01 → 2026-01-01 | -4.07% |
+| 2025년 1분봉 / 2배 부분익절 · 비용 2배 / 2025 one-minute / 2x partial exits · double costs | 2025-01-01 → 2026-01-01 | -5.30% |
+| 2025년 1분봉 / 3배 익절로스 · 기본 비용 / 2025 one-minute / 3x profit lock · base costs | 2025-01-01 → 2026-01-01 | -14.75% |
+| 2025년 1분봉 / 3배 익절로스 · 비용 2배 / 2025 one-minute / 3x profit lock · double costs | 2025-01-01 → 2026-01-01 | -17.36% |
+| 2025년 1분봉 / 3배 부분익절 · 기본 비용 / 2025 one-minute / 3x partial exits · base costs | 2025-01-01 → 2026-01-01 | -6.64% |
+| 2025년 1분봉 / 3배 부분익절 · 비용 2배 / 2025 one-minute / 3x partial exits · double costs | 2025-01-01 → 2026-01-01 | -8.44% |
+| 2025년 1분봉 / 2배 익절로스 · 분봉 순서 민감도 · 기본 비용 / 2025 one-minute / 2x profit lock · alternate minute order · base costs | 2025-01-01 → 2026-01-01 | -15.19% |
+| 2025년 1분봉 / 2배 익절로스 · 분봉 순서 민감도 · 비용 2배 / 2025 one-minute / 2x profit lock · alternate minute order · double costs | 2025-01-01 → 2026-01-01 | -17.45% |
+
+계산: (종료 잔액 ÷ 시작 잔액)^(365.2425 ÷ 경과일) − 1. 종료값은 마지막 봉의 평가 또는 출금 없는 모형의 종료 잔액입니다. 실제 수익률이 아닙니다.
