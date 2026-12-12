@@ -29,7 +29,7 @@ python -m pip install -r outputs/requirements.txt
 python outputs/run_backtest.py
 \`\`\``;
 
-const PACKAGED_REPRODUCTION_INSTRUCTIONS = `Prerequisites are Python 3.11 or newer, internet access to Binance's public spot API for an uncached run, and the pinned packages in \`requirements.txt\`. From this packaged study directory, create a virtual environment with \`python -m venv .venv\`, then activate it with \`. .venv/bin/activate\` on macOS/Linux or \`.\\.venv\\Scripts\\Activate.ps1\` in Windows PowerShell. Then run:
+const PACKAGED_REPRODUCTION_INSTRUCTIONS = `Prerequisites are Python 3.11 or newer, internet access to Binance's public spot API for an uncached run, and the pinned packages in \`requirements.txt\`. From this packaged study directory (\`assets/daily-w-pattern-neckline-retest-2026-08-16/\` in BT Lab), create a virtual environment with \`python -m venv .venv\`, then activate it with \`. .venv/bin/activate\` on macOS/Linux or \`.\\.venv\\Scripts\\Activate.ps1\` in Windows PowerShell. Then run:
 
 \`\`\`text
 python -m pip install -r requirements.txt
@@ -129,7 +129,7 @@ export async function packageWPatternReport({ sourceRoot, packageRoot, dashboard
         sourcePath,
         destination,
         SOURCE_REPRODUCTION_INSTRUCTIONS,
-        PACKAGED_REPRODUCTION_INSTRUCTIONS,
+        'See [the separate reproduction guide](/docs/reproduction/w-pattern-neckline.md) for setup and run instructions.',
       );
     } else if (destination.endsWith(path.join('backtest', 'w_backtest', 'reporting.py'))) {
       await writeAdaptedReproductionInstructions(
@@ -142,6 +142,9 @@ export async function packageWPatternReport({ sourceRoot, packageRoot, dashboard
       await copyFile(sourcePath, destination);
     }
   }
+  const guide = resolveInside(dashboard, path.join('docs', 'reproduction', 'w-pattern-neckline.md'));
+  await mkdir(path.dirname(guide), { recursive: true });
+  await writeFile(guide, '# W-pattern neckline-retest reproduction guide\n\n'+PACKAGED_REPRODUCTION_INSTRUCTIONS+'\n', 'utf8');
   await writeFile(runnerDestination, PACKAGED_RUNNER, 'utf8');
   for (const { source: sourcePath, destination } of chartCopies) {
     await copyFile(sourcePath, destination);

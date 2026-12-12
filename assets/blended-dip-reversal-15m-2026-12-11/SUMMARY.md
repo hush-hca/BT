@@ -2,7 +2,7 @@
 
 2026-12-12
 
-구성 규칙 두 개가 거래 건수와 테이커 매수량을 바꿔 읽어 이전 결합 수치를 철회했습니다. 정정한 네 구성 규칙의 청산일 손익을 각각 같은 비중으로 합산했습니다. 청산월 기준 월평균 +1.43%, 최악월 -4.20%, 비용 두 배 전체 +0.97%, 2026년 비교 구간 비용 두 배 +0.06%/월입니다. 같은 데이터로 구성 규칙을 골랐고, 독립 전략으로 검증한 결과가 아닙니다. 진입·청산은 백테스트 모형이며, 2026년은 반복 사용한 비교 구간입니다. 정정 원장의 산술만 ChatGPT에서 별도로 대조했습니다.
+구성 전략 두 개의 백테스트에서 거래 건수와 테이커 매수량을 서로 바꿔 읽은 오류가 발생해 기존 결합 포트폴리오의 성과 수치를 철회했습니다. 정정된 네 가지 구성 전략의 청산일별 손익을 동일한 비중으로 합산했습니다. 청산월 기준 월평균 +1.43%, 최악월 -4.20%, 비용 두 배 전체 +0.97%, 2026년 비교 구간 비용 두 배 +0.06%/월입니다. 동일한 데이터를 사용해 구성 전략을 선택했으며, 독립 전략으로 검증한 결과가 아닙니다. 진입·청산은 백테스트 모형이며, 2026년은 반복 사용한 비교 구간입니다. 정정 원장의 산술만 ChatGPT에서 별도로 대조했습니다.
 
 We withdrew the original blend figures after two components swapped trade count and taker-buy volume. We combined the four corrected component ledgers at equal weight on exit dates. The mean per month of exit was +1.43%, the worst month -4.20%, and the mean at doubled costs +0.97% overall and +0.06% in the 2026 comparison window. Components were selected using the same history. This blend has no independent validation. Fills are modeled and the 2026 comparison window was reused. ChatGPT independently checked the arithmetic on the corrected ledgers, not the signal generation.
 

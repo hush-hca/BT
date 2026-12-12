@@ -2,7 +2,7 @@
 
 2026-12-12
 
-이전 수치는 거래 건수와 테이커 매수량 입력을 바꿔 읽어 철회했습니다. 원본 열을 바로잡자 거래는 62건뿐이었고 월평균 +0.054%, 최악월 -0.24%, 비용 두 배 +0.049%였습니다. 마지막 진입은 2023년 5월 8일이며 2026년에는 거래가 없었습니다. 양수 평균이지만 너무 희소해 후보에서 제외합니다. 진입·청산은 백테스트 모형이며, 2026년은 반복 사용한 비교 구간입니다. 정정 원장의 산술만 ChatGPT에서 별도로 대조했습니다.
+백테스트 엔진이 거래 건수와 테이커 매수량을 서로 바꿔 읽은 오류로 기존 수치를 철회했습니다. 원시 데이터 열의 매핑을 바로잡은 결과, 거래는 62건에 그쳤고 월평균 +0.054%, 최악월 -0.24%, 거래 비용을 두 배로 적용한 월평균 수익률은 +0.049%였습니다. 마지막 진입은 2023년 5월 8일이며 2026년에는 거래가 없었습니다. 평균 수익률은 양수였지만 거래 건수가 지나치게 적어 후보에서 제외합니다. 진입 및 청산 체결은 백테스트에서 가정한 결과이며, 2026년은 반복 사용한 비교 구간입니다. ChatGPT를 통해 정정된 거래 원장의 산술적 정합성만 별도로 검산했습니다.
 
 We withdrew the original figures because the engine swapped trade count and taker-buy volume. With the source columns corrected, just 62 trades remained: +0.054% mean per month, -0.24% worst month and +0.049% mean at twice the cost. The last entry was on May 8, 2023. There were no trades in 2026. Rejected because trades were too sparse. Fills are modeled and the 2026 comparison window was reused. ChatGPT independently checked the arithmetic on the corrected ledgers, not the signal generation.
 

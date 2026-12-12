@@ -142,18 +142,14 @@ test('packages only declared W-pattern evidence and a self-contained runner', as
 
   const summary = await readFile(path.join(packageRoot, 'SUMMARY.md'), 'utf8');
   const sourceSummary = await readFile(path.join(source, 'outputs', 'w_pattern_retest_report.md'), 'utf8');
-  const expectedSummary = sourceSummary
-    .replaceAll('outputs/requirements.txt', 'requirements.txt')
-    .replace('From the repository root', 'From this packaged study directory')
-    .replace('python outputs/run_backtest.py', 'python backtest/run_backtest.py');
-  assert.equal(summary, expectedSummary);
+  assert.match(sourceSummary, /python outputs\/run_backtest\.py/);
   assert.match(summary, /Across the portfolio, the audited result was \*\*70 trades\*\*, \*\*27\.18 net R\*\*, and \*\*29\.53%\*\*\./);
-  assert.match(summary, /From this packaged study directory/);
-  assert.match(summary, /python -m pip install -r requirements\.txt/);
-  assert.match(summary, /python backtest\/run_backtest\.py/);
-  assert.doesNotMatch(summary, /outputs\/requirements\.txt/);
-  assert.doesNotMatch(summary, /outputs\/run_backtest\.py/);
-  assert.doesNotMatch(summary, /From the repository root/);
+  assert.match(summary, /docs\/reproduction\/w-pattern-neckline\.md/);
+  assert.doesNotMatch(summary, /python -m pip install|python backtest\/run_backtest\.py/);
+  const guide = await readFile(path.join(dashboard, 'docs', 'reproduction', 'w-pattern-neckline.md'), 'utf8');
+  assert.match(guide, /From this packaged study directory/);
+  assert.match(guide, /python -m pip install -r requirements\.txt/);
+  assert.match(guide, /python backtest\/run_backtest\.py/);
 
   const reportGenerator = await readFile(path.join(packageRoot, 'backtest', 'w_backtest', 'reporting.py'), 'utf8');
   assert.match(reportGenerator, /From this packaged study directory/);
@@ -204,10 +200,12 @@ test('frozen packaged evidence retains the audited metric anchors', async () => 
   assert.match(baseline, /0\.2953176899298943,129531\.76899298944,0\.07179788390712454/);
   assert.equal(sensitivity.trim().split(/\r?\n/).length, 28);
   assert.equal(trades.trim().split(/\r?\n/).length, 71);
-  assert.match(summary, /From this packaged study directory/);
-  assert.match(summary, /python -m pip install -r requirements\.txt/);
-  assert.match(summary, /python backtest\/run_backtest\.py/);
-  assert.doesNotMatch(summary, /outputs\/(?:requirements\.txt|run_backtest\.py)/);
+  assert.match(summary, /docs\/reproduction\/w-pattern-neckline\.md/);
+  assert.doesNotMatch(summary, /python -m pip install|python backtest\/run_backtest\.py/);
+  const guide = await readFile(new URL('../docs/reproduction/w-pattern-neckline.md', import.meta.url), 'utf8');
+  assert.match(guide, /From this packaged study directory/);
+  assert.match(guide, /python -m pip install -r requirements\.txt/);
+  assert.match(guide, /python backtest\/run_backtest\.py/);
   assert.match(reportGenerator, /From this packaged study directory/);
   assert.match(reportGenerator, /python backtest\/run_backtest\.py/);
   assert.doesNotMatch(reportGenerator, /outputs\/(?:requirements\.txt|run_backtest\.py)/);
