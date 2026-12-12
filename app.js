@@ -476,7 +476,7 @@ const reports = [
     ko: "시장가 매도가 시장가 매수보다 비정상적으로 크게 쏠리는 구간, 즉 공격적인 매도가 극단에 달했을 때 롱으로 진입해 정해진 시간 안에 청산하는 역추세 규칙입니다. 여러 주요 코인에 같은 규칙을 같은 비중으로 적용한 포트폴리오 평균입니다. 백테스트 연구이며 실주문 검증은 없습니다.",
     en: "When aggressive market selling overwhelms market buying by an abnormal margin, the rule goes long and exits within a fixed time cap. It is a contrarian rule applied equally across several major coins as a portfolio average. Backtest research only; no live execution."
   },
-  status: { ko: "거래 건수와 테이커 매수량을 서로 바꿔 읽은 입력 오류가 발견됐습니다. 이전 성과 수치와 손익 곡선은 해당 전략의 검증 결과가 아니므로 철회합니다. 수정된 입력으로 다시 검증하기 전에는 결과를 사용하지 마세요.", en: "The backtest read trade count and taker-buy volume as each other. The previous performance figures and PnL chart do not validate the stated strategy and have been withdrawn. Do not rely on the previous results." },
+  status: { ko: "이전 수치는 거래 건수와 테이커 매수량 입력을 바꿔 읽어 철회했습니다. 원본 열을 바로잡자 거래는 62건뿐이었고 월평균 +0.054%, 최악월 -0.24%, 비용 두 배 +0.049%였습니다. 마지막 진입은 2023년 5월 8일이며 2026년에는 거래가 없었습니다. 양수 평균이지만 너무 희소해 후보에서 제외합니다. 진입·청산은 백테스트 모형이며, 2026년은 반복 사용한 비교 구간입니다. 정정 원장의 산술만 ChatGPT에서 별도로 대조했습니다.", en: "We withdrew the original figures because the engine swapped trade count and taker-buy volume. With the source columns corrected, just 62 trades remained: +0.054% mean per month, -0.24% worst month and +0.049% mean at twice the cost. The last entry was on May 8, 2023. There were no trades in 2026. Rejected because trades were too sparse. Fills are modeled and the 2026 comparison window was reused. ChatGPT independently checked the arithmetic on the corrected ledgers, not the signal generation." },
   performance: {
     headers: {
       ko: ["월평균 / 중앙값", "승률 / PF", "최대 낙폭(실현 기준)", "거래 빈도", "2026년 1~11월", "상태"],
@@ -485,12 +485,12 @@ const reports = [
   },
   configs: [{
     id: 1,
-    label: { ko: "이전 결과 철회", en: "Previous results withdrawn" },
-    metrics: ["-", "-", "-", "-", "-", "철회 / withdrawn"],
-    rules: [["상태 / Status", "입력 오류로 검증 결과 철회 / Results withdrawn due to input error"]]
+    label: { ko: "62건 · 재검산 후 탈락", en: "62 trades · rejected after correction" },
+    metrics: ["+0.054% / 0.00%", "51.6% / 3.10", "-0.86%", "0.025건/일 · 진입일 1.82% / 0.025 per day · 1.82% entry days", "0.00%/월", "탈락 / Rejected"],
+    rules: [["상태 / Status", "이전 수치 철회 후 정정 원장 산술 대조 / Prior figures withdrawn; corrected ledger arithmetic checked"]]
   }],
-  charts: [],
-  captions: [],
+  charts: ["/assets/taker-imbalance-reversal-long-15m-2026-12-11/pnl-realized-corrected-2026-12-12.png"],
+  captions: ["실현 손익만 반영한 일별 NAV. 비용 반영, 시작 1. 미청산 포지션 제외. / Daily realized-only NAV, net of modeled costs, start = 1. Excludes open positions."],
   files: [
     ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/taker-imbalance-reversal-long-15m-2026-12-11/SUMMARY.md']
   ]
@@ -506,7 +506,7 @@ const reports = [
     ko: "거래 금액이 아니라 체결 건수가 평소보다 급증하면서 가격이 떨어지는 구간에 롱으로 진입해 정해진 시간 안에 청산하는 규칙입니다. 거래 급증 중에서도 '건수' 축을 쓴 별도 시험입니다. 여러 주요 코인에 같은 규칙을 같은 비중으로 적용한 포트폴리오 평균 결과이며, 특정 코인만 골라낸 결과가 아닙니다. 백테스트 연구이며 실주문 검증은 없습니다.",
     en: "The rule goes long when the number of trades, not traded volume, surges beyond its usual level while price falls, and exits within a fixed time cap. It tests the trade-count axis of activity spikes separately. Backtest research only; no live execution."
   },
-  status: { ko: "거래 건수와 테이커 매수량을 서로 바꿔 읽은 입력 오류가 발견됐습니다. 이전 성과 수치와 손익 곡선은 해당 전략의 검증 결과가 아니므로 철회합니다. 수정된 입력으로 다시 검증하기 전에는 결과를 사용하지 마세요.", en: "The backtest read trade count and taker-buy volume as each other. The previous performance figures and PnL chart do not validate the stated strategy and have been withdrawn. Do not rely on the previous results." },
+  status: { ko: "이전 수치는 거래 건수와 테이커 매수량 입력을 바꿔 읽어 철회했습니다. 거래 건수 원본 열로 다시 계산한 월평균은 +1.28%, 최악월 -10.34%, 비용 두 배 전체 +0.83%, 2026년 비교 구간 비용 두 배 +0.38%/월입니다. 달력일 평균은 2.23건이지만 실제 진입일은 전체의 40.78%입니다. 청산일 비중은 40.18%입니다. 진입·청산은 백테스트 모형이며, 2026년은 반복 사용한 비교 구간입니다. 정정 원장의 산술만 ChatGPT에서 별도로 대조했습니다.", en: "We withdrew the original figures because the engine swapped trade count and taker-buy volume. With the raw trade-count column, the mean was +1.28% per month, the worst month was -10.34%, and the doubled-cost mean was +0.83% overall and +0.38% in the 2026 comparison window. Entries averaged 2.23 per calendar day but occurred on only 40.78% of days. Exits occurred on 40.18%. Fills are modeled and the 2026 comparison window was reused. ChatGPT independently checked the arithmetic on the corrected ledgers, not the signal generation." },
   performance: {
     headers: {
       ko: ["월평균 / 중앙값", "승률 / PF", "최대 낙폭(실현 기준)", "거래 빈도", "2026년 1~11월", "상태"],
@@ -515,12 +515,12 @@ const reports = [
   },
   configs: [{
     id: 1,
-    label: { ko: "이전 결과 철회", en: "Previous results withdrawn" },
-    metrics: ["-", "-", "-", "-", "-", "철회 / withdrawn"],
-    rules: [["상태 / Status", "입력 오류로 검증 결과 철회 / Results withdrawn due to input error"]]
+    label: { ko: "5,631건 · 정정 후보", en: "5,631 trades · corrected candidate" },
+    metrics: ["+1.28% / +0.70%", "57.0% / 1.46", "-16.09%", "2.23건/일 · 진입일 40.78% / 2.23 per day · 40.78% entry days", "+0.84%/월", "후보 / Candidate"],
+    rules: [["상태 / Status", "이전 수치 철회 후 정정 원장 산술 대조 / Prior figures withdrawn; corrected ledger arithmetic checked"]]
   }],
-  charts: [],
-  captions: [],
+  charts: ["/assets/trade-count-surge-long-15m-2026-12-11/pnl-realized-corrected-2026-12-12.png"],
+  captions: ["실현 손익만 반영한 일별 NAV. 비용 반영, 시작 1. 미청산 포지션 제외. / Daily realized-only NAV, net of modeled costs, start = 1. Excludes open positions."],
   files: [
     ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/trade-count-surge-long-15m-2026-12-11/SUMMARY.md']
   ]
@@ -578,7 +578,7 @@ const reports = [
     ko: "이 페이지에 따로 공개한 네 가지 급락 반등 규칙(개별 급락, 매도 쏠림, 체결 급증, 상대 낙폭)을 같은 비중으로 동시에 운용했다고 가정한 결합 포트폴리오입니다. 개별 규칙보다 낙폭이 줄어드는지 보려는 목적입니다. 여러 주요 코인에 같은 규칙을 같은 비중으로 적용한 포트폴리오 평균 결과이며, 특정 코인만 골라낸 결과가 아닙니다. 백테스트 연구이며 실주문 검증은 없습니다.",
     en: "A hypothetical combined portfolio running four of the dip-reversal rules published on this page (coin-level dip, taker imbalance, trade-count surge, cross-sectional reversal) at equal weight. The goal is to see whether drawdowns shrink relative to the individual rules. Backtest research only; no live execution."
   },
-  status: { ko: "구성 규칙 두 개의 거래 건수와 테이커 매수량을 서로 바꿔 읽었습니다. 이전 결합 성과 수치와 손익 곡선을 철회합니다. 구성 규칙부터 다시 검증해야 합니다.", en: "Two component backtests read trade count and taker-buy volume as each other. The previous blend performance and PnL chart are withdrawn. The components need to be tested again first." },
+  status: { ko: "구성 규칙 두 개가 거래 건수와 테이커 매수량을 바꿔 읽어 이전 결합 수치를 철회했습니다. 정정한 네 구성 규칙의 청산일 손익을 각각 같은 비중으로 합산했습니다. 청산월 기준 월평균 +1.43%, 최악월 -4.20%, 비용 두 배 전체 +0.97%, 2026년 비교 구간 비용 두 배 +0.06%/월입니다. 같은 데이터로 구성 규칙을 골랐고, 독립 전략으로 검증한 결과가 아닙니다. 진입·청산은 백테스트 모형이며, 2026년은 반복 사용한 비교 구간입니다. 정정 원장의 산술만 ChatGPT에서 별도로 대조했습니다.", en: "We withdrew the original blend figures after two components swapped trade count and taker-buy volume. We combined the four corrected component ledgers at equal weight on exit dates. The mean per month of exit was +1.43%, the worst month -4.20%, and the mean at doubled costs +0.97% overall and +0.06% in the 2026 comparison window. Components were selected using the same history. This blend has no independent validation. Fills are modeled and the 2026 comparison window was reused. ChatGPT independently checked the arithmetic on the corrected ledgers, not the signal generation." },
   performance: {
     headers: {
       ko: ["월평균 / 중앙값", "승률 / PF", "최대 낙폭(실현 기준)", "거래 빈도", "2026년 1~11월", "상태"],
@@ -587,12 +587,12 @@ const reports = [
   },
   configs: [{
     id: 1,
-    label: { ko: "이전 결과 철회", en: "Previous results withdrawn" },
-    metrics: ["-", "-", "-", "-", "-", "철회 / withdrawn"],
-    rules: [["상태 / Status", "입력 오류로 검증 결과 철회 / Results withdrawn due to input error"]]
+    label: { ko: "정정 4개 구성 · 청산월 기준", en: "Four corrected components · by exit month" },
+    metrics: ["+1.43% / +0.64%", "일별 PF / 1.65", "-8.45%", "22,733건 합계 / 22,733 component trades", "+0.42%/월", "후보 / Candidate"],
+    rules: [["상태 / Status", "이전 수치 철회 후 정정 원장 산술 대조 / Prior figures withdrawn; corrected ledger arithmetic checked"]]
   }],
-  charts: [],
-  captions: [],
+  charts: ["/assets/blended-dip-reversal-15m-2026-12-11/pnl-realized-corrected-2026-12-12.png"],
+  captions: ["실현 손익만 반영한 일별 NAV. 비용 반영, 시작 1. 미청산 포지션 제외. / Daily realized-only NAV, net of modeled costs, start = 1. Excludes open positions."],
   files: [
     ['전략 설명 (쉬운 말)', 'Plain-language explanation', '/assets/blended-dip-reversal-15m-2026-12-11/SUMMARY.md']
   ]
