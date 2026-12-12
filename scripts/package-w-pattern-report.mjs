@@ -129,7 +129,7 @@ export async function packageWPatternReport({ sourceRoot, packageRoot, dashboard
         sourcePath,
         destination,
         SOURCE_REPRODUCTION_INSTRUCTIONS,
-        'See [the separate reproduction guide](/docs/reproduction/w-pattern-neckline.md) for setup and run instructions.',
+        'See [the separate reproduction guide](/assets/daily-w-pattern-neckline-retest-2026-08-16/REPRODUCTION.md) for setup and run instructions.',
       );
     } else if (destination.endsWith(path.join('backtest', 'w_backtest', 'reporting.py'))) {
       await writeAdaptedReproductionInstructions(
@@ -142,7 +142,7 @@ export async function packageWPatternReport({ sourceRoot, packageRoot, dashboard
       await copyFile(sourcePath, destination);
     }
   }
-  const guide = resolveInside(dashboard, path.join('docs', 'reproduction', 'w-pattern-neckline.md'));
+  const guide = resolveInside(packageDirectory, 'REPRODUCTION.md');
   await mkdir(path.dirname(guide), { recursive: true });
   await writeFile(guide, '# W-pattern neckline-retest reproduction guide\n\n'+PACKAGED_REPRODUCTION_INSTRUCTIONS+'\n', 'utf8');
   await writeFile(runnerDestination, PACKAGED_RUNNER, 'utf8');

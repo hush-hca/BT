@@ -10,6 +10,7 @@ const MODULES = ['__init__.py', 'config.py', 'data.py', 'patterns.py', 'engine.p
 const PACKAGE_NAMESPACE = 'daily-w-pattern-neckline-retest-2026-08-16';
 const EXPECTED_PACKAGE_FILES = [
   'SUMMARY.md',
+  'REPRODUCTION.md',
   'baseline_summary.csv',
   'sensitivity_summary.csv',
   'trades.csv',
@@ -144,9 +145,9 @@ test('packages only declared W-pattern evidence and a self-contained runner', as
   const sourceSummary = await readFile(path.join(source, 'outputs', 'w_pattern_retest_report.md'), 'utf8');
   assert.match(sourceSummary, /python outputs\/run_backtest\.py/);
   assert.match(summary, /Across the portfolio, the audited result was \*\*70 trades\*\*, \*\*27\.18 net R\*\*, and \*\*29\.53%\*\*\./);
-  assert.match(summary, /docs\/reproduction\/w-pattern-neckline\.md/);
+  assert.match(summary, /assets\/daily-w-pattern-neckline-retest-2026-08-16\/REPRODUCTION\.md/);
   assert.doesNotMatch(summary, /python -m pip install|python backtest\/run_backtest\.py/);
-  const guide = await readFile(path.join(dashboard, 'docs', 'reproduction', 'w-pattern-neckline.md'), 'utf8');
+  const guide = await readFile(path.join(packageRoot, 'REPRODUCTION.md'), 'utf8');
   assert.match(guide, /From this packaged study directory/);
   assert.match(guide, /python -m pip install -r requirements\.txt/);
   assert.match(guide, /python backtest\/run_backtest\.py/);
@@ -200,9 +201,9 @@ test('frozen packaged evidence retains the audited metric anchors', async () => 
   assert.match(baseline, /0\.2953176899298943,129531\.76899298944,0\.07179788390712454/);
   assert.equal(sensitivity.trim().split(/\r?\n/).length, 28);
   assert.equal(trades.trim().split(/\r?\n/).length, 71);
-  assert.match(summary, /docs\/reproduction\/w-pattern-neckline\.md/);
+  assert.match(summary, /assets\/daily-w-pattern-neckline-retest-2026-08-16\/REPRODUCTION\.md/);
   assert.doesNotMatch(summary, /python -m pip install|python backtest\/run_backtest\.py/);
-  const guide = await readFile(new URL('../docs/reproduction/w-pattern-neckline.md', import.meta.url), 'utf8');
+  const guide = await readFile(new URL('REPRODUCTION.md', packageUrl), 'utf8');
   assert.match(guide, /From this packaged study directory/);
   assert.match(guide, /python -m pip install -r requirements\.txt/);
   assert.match(guide, /python backtest\/run_backtest\.py/);

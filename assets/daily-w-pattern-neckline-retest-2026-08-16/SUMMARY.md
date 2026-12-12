@@ -46,6 +46,6 @@ All 27 combinations of trough similarity (2%, 3%, 5%), support tolerance (1%, 2%
 
 ## Reproduction and files
 
-See [the separate reproduction guide](/docs/reproduction/w-pattern-neckline.md) for setup and run instructions.
+See [the separate reproduction guide](/assets/daily-w-pattern-neckline-retest-2026-08-16/REPRODUCTION.md) for setup and run instructions.
 
 The CSVs are the numeric source for this report and its charts: `trades.csv`, `baseline_summary.csv`, `sensitivity_summary.csv`, and `equity_curve.csv`.
